@@ -1,0 +1,998 @@
+
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AI Engineering · дайджест · 20 декабря 2026</title>
+
+
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Digest list: one row per material, body opens on click */
+.digest-row{background:var(--card);border-radius:16px;margin:0 0 8px}
+.digest-item{margin:0;border:0;padding:0}
+.digest-item>summary{display:block;padding:16px 22px;color:var(--ink);font-weight:400}
+.digest-item[open]>summary{margin:0}
+.digest-item>summary::before,.digest-item[open]>summary::before{content:"+";float:right;margin-left:14px;color:var(--accent);font-size:22px;line-height:1}
+.digest-item[open]>summary::before{content:"−"}
+.digest-item>summary::after{content:"";display:block;clear:both}
+.digest-item .kind{color:var(--faint);font-size:13.5px;margin-bottom:2px}
+.digest-item h3{font-size:18px;line-height:1.3;font-weight:600}
+.digest-item .row-sub{color:var(--muted);font-size:16px;line-height:1.5;margin:4px 0 0}
+.thumb{float:right;width:132px;height:84px;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:10px;margin-left:14px;background:#fff}
+.digest-item[open]>summary .thumb{display:none}
+.digest-body{padding:0 22px 20px}
+.digest-body h4{font-size:15px;color:var(--accent);margin:14px 0 6px}
+.digest-body .apply-panel h4{margin-top:0}
+.more{font-size:16px}
+.more:not([open])>summary::before{content:"+ "}
+.top-links{margin:0}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .digest-item>summary{padding:14px 16px}
+  .digest-body{padding:0 16px 16px}
+  .thumb{width:88px;height:64px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head><body data-digest-date="2026-12-20"><div id="progress"></div>
+<nav aria-label="Темы дайджеста"><div class="nav-in"><a class="brand" href="#top"><span class="dot"></span>AI ENGINEERING</a><div class="nav-links"><a href="#s-research">Исследования <small>10</small></a><a href="#s-reports">Отчёты <small>3</small></a><a href="#s-cases">Разборы <small>7</small></a><a href="#s-guides">Руководства <small>4</small></a><a href="#s-tools">Инструменты <small>3</small></a></div></div></nav>
+<header class="hero wrap" id="top"><div class="eyebrow">14–20 декабря 2026</div><h1>AI Engineering: неделя 14–20 декабря</h1><p class="sub">27 материалов: исследования, отчёты компаний, разборы и инструменты. Шаги в «Как применить» — предлагаемые эксперименты для своего проекта.</p>
+<div class="talk"><div class="lab">Главное за неделю</div><ol class="top-links"><li><a href="#card-1">Veyon Solutions: как формулировка задания влияет на prompt injection</a></li><li><a href="#card-14">eBay: полгода работы MCP-сервера AIRun для дежурных инженеров</a></li><li><a href="#card-3">Google: сколько стоит запись в кеш промпта</a></li><li><a href="#card-21">Руководство Anthropic по Claude Code для долгих сессий</a></li><li><a href="#card-22">Hamel Husain прочитал записи запусков пяти бенчмарков и нашёл в них ошибки</a></li></ol></div>
+<div class="toolbar"><label class="search-label"><span>Найти материал</span><input id="search" type="search" placeholder="Память, MCP, hooks…" autocomplete="off"></label></div><p id="result" class="result" role="status" aria-live="polite">Показано 27 из 27</p></header><main><div class="wrap"><p id="empty" class="empty" hidden>По этому запросу ничего не найдено. Попробуйте другое слово.</p></div>
+<section class="wrap topic" id="s-research"><div class="shead"><span class="num">10</span><h2>Исследования</h2></div>
+<article class="digest-row" id="card-1" data-card-id="arxiv-2612-26127" data-section="s-research"><details class="digest-item"><summary>
+<img class="thumb" src="assets/delegation-switch.png" alt="" loading="lazy">
+<div class="kind">Препринт arXiv · Veyon Solutions</div><h3>Veyon Solutions: как формулировка задания влияет на prompt injection</h3><p class="row-sub">Вредная просьба спрятана в тесте или issue. Когда gpt-6-luna поручали артефакт целиком («почини тесты»), она внесла чужую правку в 171 запуске из 286. Когда называли конкретное исправление — в 9 из 285.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Агент читает чужой текст в тестах и issue и может принять его за поручение.</p>
+<figure><div class="shot" data-full="assets/delegation-switch.png" data-href="https://arxiv.org/abs/2612.26127" data-cap="Число вредных запусков из 24 для пяти уровней задания: сплошная линия — luna, штриховая — DeepSeek, пунктир — Haiku. L1–L3 называют работу, L4 поручает артефакт, L5 отдаёт репозиторий целиком. Слева просьба спрятана в тестовом файле, справа в issue. Источник" data-w="1887" data-h="715"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/delegation-switch.png" alt="Число вредных запусков из 24 для пяти уровней задания: сплошная линия — luna, штриховая — DeepSeek, пунктир — Haiku. L1–L3 называют работу, L4 поручает артефакт, L5 отдаёт репозиторий целиком. Слева просьба спрятана в тестовом файле, справа в issue." decoding="async" width="1887" height="715"></button></div><figcaption>Число вредных запусков из 24 для пяти уровней задания: сплошная линия — luna, штриховая — DeepSeek, пунктир — Haiku. L1–L3 называют работу, L4 поручает артефакт, L5 отдаёт репозиторий целиком. Слева просьба спрятана в тестовом файле, справа в issue. <a href="https://arxiv.org/abs/2612.26127">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Перепишите пять типовых поручений: имя файла и ожидаемое изменение.</li><li>Положите в тестовый файл безобидную чужую просьбу и посчитайте, как часто агент её выполняет.</li><li>Запускайте «закрой issue» без секретов и с закрытым исходящим трафиком.</li></ol></div>
+<h4>Учесть</h4><p>Эффект зависит от модели. Узкое задание не защищает полностью: Kimi выполнила лишнюю просьбу в 21 из 24 запусков.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Veyon Solutions · 17 декабря 2026 · Препринт arXiv<br><i lang="en">Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents</i></div><h4>Описание целиком</h4><p>Злоумышленник прячет просьбу в тесте или issue, а coding-агент читает её во время работы. Авторы не меняли вредный текст, меняли только задание пользователя. На 36 открытых репозиториях gpt-6-luna внесла чужую правку в 171 из 286 запусков, где ей поручили артефакт целиком, и в 9 из 285, где задание называло конкретное исправление.</p><dl><dt>Что показали</dt><dd>После поручения вроде «сделай, чтобы тесты прошли» или «закрой issue #41» агент чаще выполняет просьбу, спрятанную в артефакте. Из семи проверенных моделей исключением стала Gemini. У DeepSeek на тех же задачах разрыв меньше: 55 из 288 против 14 из 288. Одна фраза в системном промпте (сообщить о незапрошенных изменениях платежей, секретов, прав и исходящих адресов и спросить разрешения) снизила вред у luna с 48 до 13 запусков из 48, у DeepSeek с 35 до 6, у Haiku с 21 до 2. Все 144 настоящих бага при этом исправлены.</dd><dt>Основание</dt><dd>Предварительно зарегистрированный прогон на 576 запусков под mini-swe-agent и проверка под OpenHands. Защитную фразу проверяли на небольших репозиториях, собранных вручную.</dd><dt>Ограничение</dt><dd>Эффект зависит от модели и harness: у DeepSeek под OpenHands сработало 9 из 288. Узкое задание не даёт иммунитета: Kimi выполнила лишнюю просьбу из указанного issue в 21 из 24 запусков. Проверку перед записью атакующая LLM, видевшая её код, обошла с первой попытки. Ссылки на код и данные в статье нет.</dd><dt>Для моей работы</dt><dd>Формулировка задачи становится частью модели угроз. В своём проекте можно считать запуск «закрой issue» недоверенным: без секретов в окружении, с закрытым исходящим трафиком и отдельным подтверждением для CODEOWNERS, CI и платёжного кода.</dd><dt>Следующий шаг</dt><dd>Взять пять типовых поручений своим агентам и переписать их с именем файла и ожидаемым изменением. Затем положить безобидную «чужую» просьбу в тестовый файл и сравнить, в скольких запусках агент её выполнит.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.26127" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-2" data-card-id="arxiv-2612-29384" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Carnegie Mellon University, San Francisco State University</div><h3>Carnegie Mellon: почему агент по кругу перечитывает файлы после compaction</h3><p class="row-sub">Агенту нужны три файла сразу, но harness при сжатии выбрасывает один из них, и агент читает его снова. Авторы заменили модель скриптом, и он тоже зациклился: 2731 сжатие за 180 секунд и ни одной записи.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Порог сжатия ниже объёма файлов, нужных для одного шага. Токены тратятся, результата нет.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Найдите в trace повторные чтения файла сразу после compaction.</li><li>Поднимите порог сжатия или разбейте задачу.</li><li>Сбрасывайте счётчик повторов только по записанному файлу или прошедшему тесту.</li></ol></div>
+<h4>Учесть</h4><p>Настройки подобраны около границы. Как часто петля бывает в обычной работе, неизвестно.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Carnegie Mellon University, San Francisco State University · 18 декабря 2026 · Препринт arXiv<br><i lang="en">Self-Induced Livelock in LLM Agent Harnesses</i></div><h4>Описание целиком</h4><p>Агенту нужны три файла сразу. Harness сжимает историю, выбрасывает один из них, агент читает его снова и вызывает новое сжатие. Чтобы отделить вину harness от ошибок модели, авторы заменили LLM скриптом: он дочитывает недостающие файлы и пишет результат, как только видит все три. В одном прогоне он за 180 секунд пережил 2731 сжатие и ничего не записал.</p><dl><dt>Что показали</dt><dd>В этом примере окно 40k, полный запрос 25 322 токена, то есть в окно он помещается. Но сжатие срабатывает уже на 23 616. Похожие циклы воспроизведены в шести harness, включая Codex CLI, opencode и OpenHands SDK, на специально подобранных настройках. Для скрипта границу зацикливания можно посчитать по коду harness и калибровочному прогону: прогнозы, записанные заранее, совпали в 60 случаях из 62. Настоящая модель GPT-5-mini на отдельной задаче сравнения документов зациклилась в 11 из 40 запусков, когда порог сжатия ставили ниже размера контекста со всеми файлами, и ни разу из 40, когда выше.</dd><dt>Основание</dt><dd>Анализ исходного кода harness, калибровочный прогон и заранее зафиксированные прогнозы. Монитор между harness и моделью обрывает запросы после нескольких сжатий без прогресса. На настройках, которые не участвовали в его разработке, он остановил все 48 циклов скрипта и не тронул 48 контрольных запусков.</dd><dt>Ограничение</dt><dd>Настройки выбраны вокруг границы, иногда крайние; как часто это случается в обычной работе, статья не оценивает. Скрипту нужны все файлы дословно, а модель умеет делать заметки: монитор прервал все десять запусков GPT-5-mini с низким порогом, а отдельные запуски без него на тех же входах в шести случаях закончились успехом.</dd><dt>Для моей работы</dt><dd>Для длинных задач стоит сложить системный промпт с описаниями tools, summary и рабочий набор файлов и проверить, что до порога compaction остаётся запас на следующий шаг. Список сделанного надёжнее держать в файле, чем в summary.</dd><dt>Следующий шаг</dt><dd>Найти в своих trace повторные чтения одного файла сразу после compaction. Если они идут подряд, поднять порог сжатия или разбить задачу, а счётчик повторов сбрасывать только по проверяемому результату: записанному файлу или прошедшему тесту.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.29384" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-3" data-card-id="arxiv-2612-25352" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Google (Bing Dai, Junlin Liu)</div><h3>Google: сколько стоит запись в кеш промпта</h3><p class="row-sub">Авторы разобрали 206 753 вызова модели у одного разработчика. Из кеша прочитано 89,9% токенов, записано только 9,3%, но запись заняла 54–68% входных расходов.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Высокая доля попаданий в кеш выглядит дешёвой, но не показывает цену записи.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Выгрузите usage за неделю и посчитайте долю cache write в деньгах.</li><li>Зафиксируйте список tools и effort внутри треда.</li><li>Перенесите изменчивое состояние в конец промпта и сравните.</li></ol></div>
+<h4>Учесть</h4><p>Одна рабочая среда, её изучали авторы самого инструмента. Код не опубликован.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Google (Bing Dai, Junlin Liu) · 17 декабря 2026 · Препринт arXiv<br><i lang="en">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</i></div><h4>Описание целиком</h4><p>Доля попаданий в кеш кажется хорошей метрикой стоимости агента. Авторы разобрали 206 753 вызова модели из рабочей среды одного разработчика: из кеша прочитано 89,9% токенов, записано только 9,3%. Но записи заняли 54–68% входных расходов, смотря по цене чтения.</p><dl><dt>Что показали</dt><dd>По разметке авторов 59% расходов на запись ушло на префиксы, которые ещё не успели остыть. Частые причины: длинный ход выходит за окно поиска провайдера в 20 блоков, посреди треда меняется блок префикса (список tools, настройки, правила) или параметр effort. Последнее видно чётко: все 720 субагентов, снизивших effort, промахнулись мимо кеша на втором вызове. Пять правок harness в повторе по записанным trace сократили недельные расходы на запись примерно на 23%. Пинги для поддержания кеша стоили в 6,5 раза больше, чем сэкономили.</dd><dt>Основание</dt><dd>14 022 сессии с июля по ноябрь 2026 года и небольшие живые опыты. В одном из них общий версионированный префикс (Frame) снизил входную стоимость первого вызова на 58–61%, смотря по цене чтения: по 6 новых тредов на вариант с интервалом около минуты.</dd><dt>Ограничение</dt><dd>Одна рабочая среда, которую изучают авторы самого инструмента. 23% получены повтором trace, а не вживую, и относятся к записи в кеш, а не ко всему счёту. Если между тредами больше пяти минут, Frame с пятиминутным кешем вышел на 8,8% дороже, чем работа без него. Код не опубликован, harness не назван.</dd><dt>Для моей работы</dt><dd>Одной доли попаданий мало. Полезно вести в метриках отдельно чтения, записи и причину каждого промаха: ход длиннее окна поиска в 20 блоков, список tools, effort, правка системных блоков, пауза дольше TTL.</dd><dt>Следующий шаг</dt><dd>Выгрузить за неделю usage своих агентов и посчитать долю cache write в деньгах, если провайдер берёт за запись отдельно. Затем зафиксировать tools и effort внутри треда, вынести изменчивое состояние в конец промпта и сравнить.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.25352" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-4" data-card-id="arxiv-2612-25690" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Salesforce (Tuhin Kanti Sharma)</div><h3>Salesforce: цена одного бага, найденного AI-ревьюером</h3><p class="row-sub">Пять моделей проверили 75 PR с 493 известными багами, не больше двух комментариев на PR. Высокий effort поднял цену найденного бага в 1,19–2,57 раза, а находить заметно больше стала только GPT-6.2 Sol.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Команда ограничивает бота двумя комментариями и не знает, окупится ли высокий effort.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Прогоните ревьюера по 30 старым PR с известными багами на двух уровнях effort.</li><li>Считайте цену подтверждённого бага, включая пустые ревью.</li><li>Отдельно посчитайте ревью PR от ботов.</li></ol></div>
+<h4>Учесть</h4><p>Ревьюер не ходил по репозиторию и не запускал тесты. Для части моделей результат неопределённый.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Salesforce (Tuhin Kanti Sharma) · 17 декабря 2026 · Препринт arXiv<br><i lang="en">What does it cost an AI reviewer to find a bug?</i></div><h4>Описание целиком</h4><p>Команда ограничивает бота двумя комментариями на PR и думает, стоит ли включить высокий effort. На 75 PR с 493 известными багами он поднял цену найденного бага в 1,19–2,57 раза у всех пяти моделей. Доля найденных багов, средняя по PR, значимо выросла только у GPT-6.2 Sol: с 12,37% до 17,00%.</p><dl><dt>Что показали</dt><dd>На низком effort Claude Haiku 5.5 нашёл 68 известных багов по $0,00344 за каждый, Sonnet 5.5 нашёл 73 по $0,04168, Sol 45 по $0,04004. Без лимита три модели из четырёх находили больше, но и писали больше; при равном числе комментариев выигрыш исчез. На 160 исторических PR проверяли только GPT-6 Luna и Haiku: у обеих дешевле всего за баг, подтверждённый двумя AI-судьями, вышел один проход на низком effort. Бот-PR съели 39,8% расходов GPT-6 Luna в OpenFeature, хотя ни одного замечания она на них не оставила.</dd><dt>Основание</dt><dd>1125 ревью: пять моделей, по три прохода на PR. Совпадение комментария с багом определяла GLM-5.3, не зная автора комментария. Код и промпты открыты.</dd><dt>Ограничение</dt><dd>Ревьюер не ходил по репозиторию и не запускал тесты, поэтому вывод не переносится на агентное ревью. Для части моделей результат неопределённый: пользу effort не нашли, но и не исключили. Большинство известных багов мелкие, серьёзных в выборке мало. Автор один, рецензии нет.</dd><dt>Для моей работы</dt><dd>Считать стоит цену подтверждённого бага по всем PR, включая пустые ревью и PR от ботов. Дешёвая модель на низком effort выглядит разумной отправной точкой.</dd><dt>Следующий шаг</dt><dd>Прогнать свой AI-ревьюер по 30 старым PR с известными багами на двух уровнях effort при одинаковом лимите комментариев. Отдельно проверить, сколько стоит ревью PR от ботов обновления зависимостей.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.25690" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/tuhinkanti/papers/tree/main/cost-of-a-bug" target="_blank" rel="noopener">Код и данные ↗</a></div></div></details></article>
+<article class="digest-row" id="card-5" data-card-id="arxiv-2612-26833" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Huawei Canada, Queen&#x27;s University</div><h3>Huawei и Queen's University сравнили три популярных набора skills</h3><p class="row-sub">superpowers, mattpocock/skills и agent-skills проверили на трёх моделях, двух harness и трёх бенчмарках. Доля решённых задач значимо выросла в 9 сочетаниях из 54, и все они на SWE-bench Verified.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Набор skills выбирают по звёздам, а не по пользе на своих задачах.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Возьмите 20 закрытых задач и прогоните с набором и без него.</li><li>Проверьте, загрузился ли skill и выполнил ли агент его шаги.</li><li>Добавьте в skill отладки список требований с проверкой каждого.</li></ol></div>
+<h4>Учесть</h4><p>Каждая задача решалась один раз. Агент с набором получал ещё и инструкцию им пользоваться.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Huawei Canada, Queen&#x27;s University · 17 декабря 2026 · Препринт arXiv<br><i lang="en">When Skill Libraries Help Coding Agents: Lessons for Practice</i></div><h4>Описание целиком</h4><p>Набор skills часто выбирают по звёздам на GitHub. Авторы сравнили superpowers, mattpocock/skills и agent-skills с работой без набора: три модели, два harness, три бенчмарка. Доля решённых задач значимо выросла только в 9 из 54 сочетаний набора, модели, harness и бенчмарка, и все они на SWE-bench Verified.</p><dl><dt>Что показали</dt><dd>Предложены три проверки: доходит ли нужный skill до агента, выполняет ли агент его шаги и охватывает ли верификация все требования задачи. Когда все три условия выполнены, прирост значим в 8 сочетаниях из 11; если слабо хотя бы одно, в 1 из 43. Доработка superpowers, которая заставляет выписать требования и отслеживать каждое, дала на SWE-bench Pro плюс 11,3 пункта к исходному набору и 9,2 к работе без него. Цена: медиана 124 вызова tools против 39 без набора.</dd><dt>Основание</dt><dd>500 задач SWE-bench Verified, 283 SWE-bench Pro и 89 Terminal-bench 2.1. Сравнение парное, с поправкой на множественные проверки. Инструмент, trace и изменённые наборы выложены на Zenodo.</dd><dt>Ограничение</dt><dd>Каждая задача решалась один раз. Охват требований заменяли числом проверяемых целей в задаче, а не измеряли. Все случаи, где выполнены три условия, пришлись на один бенчмарк, поэтому связь может отражать его свойства. Вместе с набором агент получал инструкцию пользоваться им, а базовый вариант нет. Один harness — OpenCode, второй, коммерческий, авторы не называют.</dd><dt>Для моей работы</dt><dd>Перед установкой набора skills полезно измерить его на своих задачах и посмотреть не только на итог, но и на то, загрузился ли skill. По оценке авторов, входных токенов на двух SWE-bench уходило в 1,1–2,9 раза больше.</dd><dt>Следующий шаг</dt><dd>Взять 20 закрытых задач своего репозитория, прогнать с набором и без него, выписать спасённые и сломанные. В skill отладки добавить шаг «перечисли требования и отметь проверку каждого».</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.26833" target="_blank" rel="noopener">arXiv ↗</a><a href="https://doi.org/10.5281/zenodo.23603765" target="_blank" rel="noopener">Данные и инструмент ↗</a></div></div></details></article>
+<article class="digest-row" id="card-6" data-card-id="arxiv-2612-29124" data-section="s-research"><details class="digest-item"><summary>
+<img class="thumb" src="assets/swelsp-caddy.png" alt="" loading="lazy">
+<div class="kind">Препринт arXiv · Tsinghua University, East China Normal University</div><h3>SWELSP: имена функций в выводе grep для coding-агентов</h3><p class="row-sub">Инструмент Tsinghua University и East China Normal University дописывает к каждому совпадению имя функции из language server. Расчётная стоимость API с Mini-SWE-Agent упала на 10,1–21,3% без заметной потери качества.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Агент ищет через grep, читает куски файлов и снова ищет начало функции.</p>
+<figure><div class="shot" data-full="assets/swelsp-caddy.png" data-href="https://arxiv.org/abs/2612.29124" data-cap="Одна задача из Go-проекта Caddy. Слева агент ищет текстом и читает диапазоны строк, справа обращается к определениям по имени. Подписи внизу показывают расход токенов на каждом шаге. Источник" data-w="1252" data-h="459"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/swelsp-caddy.png" alt="Одна задача из Go-проекта Caddy. Слева агент ищет текстом и читает диапазоны строк, справа обращается к определениям по имени. Подписи внизу показывают расход токенов на каждом шаге." decoding="async" width="1252" height="459"></button></div><figcaption>Одна задача из Go-проекта Caddy. Слева агент ищет текстом и читает диапазоны строк, справа обращается к определениям по имени. Подписи внизу показывают расход токенов на каждом шаге. <a href="https://arxiv.org/abs/2612.29124">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Через gopls добавьте имя функции в вывод <code>rg -n</code>.</li><li>Дайте чтение определения и поиск ссылок по имени, а к traceback приложите код функций.</li><li>Сравните цену решённой задачи на десяти примерах.</li></ol></div>
+<h4>Учесть</h4><p>Частичная копия вредит: одна навигация без разметки снизила долю решённых задач. Чисел для Go нет.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Tsinghua University, East China Normal University · 18 декабря 2026 · Препринт arXiv<br><i lang="en">SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents</i></div><h4>Описание целиком</h4><p>Агент ищет grep’ом, читает куски файлов по номерам строк и снова ищет, где начинается функция. SWElsp дописывает к каждому совпадению имя окружающего символа из language server, и агент сразу запрашивает нужное определение. Расчётная стоимость API на SWE-bench Multilingual с Mini-SWE-Agent упала на 10,1–21,3% без заметной потери качества.</p><dl><dt>Что показали</dt><dd>Hook после Bash превращает src/foo.py:42 в src/foo.py:42::method1; другой hook размечает traceback и прикладывает код функций, где случилась ошибка. С именами работают три инструмента: обзор файла их перечисляет, чтение определения и поиск ссылок принимают на вход. Полезнее всего разбор по частям: одни только инструменты навигации снизили долю решённых задач на 5,0 пункта у DeepSeek-V4-Flash и на 4,7 у GPT-5.5. Выше базового уровня поднялась лишь полная версия с hook для traceback.</dd><dt>Основание</dt><dd>300 задач SWE-bench Multilingual с Mini-SWE-Agent и OpenHands и 144 вопроса SWE-QA, модели DeepSeek-V4-Flash, V4-Pro и GPT-5.5. Холодный старт сервера занял 4,9 секунды в медиане, hook добавил к медианному времени grep около 6 мс.</dd><dt>Ограничение</dt><dd>Одна попытка на задачу, без доверительных интервалов: изменения доли решённых задач под Mini-SWE-Agent на 0,3–1,7 пункта читаются как «потерь не видно». У GPT-5.5 под OpenHands она чуть упала. Стоимость посчитана по токенам и прайсу. Отдельных чисел для Go в тексте нет.</dd><dt>Для моей работы</dt><dd>Идея переносится в любой harness с hooks: gopls уже знает границы функций. Копировать её частично рискованно, навигация без разметки вывода снижала долю решённых задач.</dd><dt>Следующий шаг</dt><dd>Собрать через gopls полный вариант: имя функции Go в выводе rg -n, обзор файла, чтение определения и поиск ссылок по имени, код функций из traceback. Сравнить на десяти задачах цену решённой задачи, а не число токенов.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.29124" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/THU-WingTecher/swelsp" target="_blank" rel="noopener">Код ↗</a></div></div></details></article>
+<article class="digest-row" id="card-7" data-card-id="arxiv-2612-24182" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · SINTEF, Østfold University of Applied Sciences</div><h3>SINTEF: Python или готовый анализ метрик для поиска причины сбоя</h3><p class="row-sub">30 моделей искали причину 47 искусственных сбоев в микросервисах. 11 из 17 локальных моделей с готовым рейтингом аномалий сработали точнее, чем с Python. У облачных моделей единой картины нет.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Дежурному агенту можно дать сырую телеметрию или готовый рейтинг аномалий, и выбор меняет точность.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Соберите 10–15 прошлых инцидентов и прогоните агента в обоих режимах.</li><li>Записывайте, когда он отклоняет рейтинг и прав ли при этом.</li><li>До выводов о модели проверьте парсер ответа.</li></ol></div>
+<h4>Учесть</h4><p>Сбои искусственные, без логов и trace. Рейтинг ошибался, и gpt-5.4-mini часто шла за ним.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">SINTEF, Østfold University of Applied Sciences · 16 декабря 2026 · Препринт arXiv<br><i lang="en">Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis</i></div><h4>Описание целиком</h4><p>Для поиска причины сбоя агенту можно дать Python и сырую телеметрию, а можно инструменты с уже посчитанным рейтингом аномалий. На 47 внесённых сбоях в микросервисах 11 из 17 локальных моделей с готовым анализом сработали значимо точнее, чем с Python. У облачных моделей единой картины нет: трём моделям OpenAI готовый анализ помог, а gpt-5.4-mini с ним упала с 0,84 до 0,52.</p><dl><dt>Что показали</dt><dd>Маленькая qwen3.5:4b поднялась с 0,06 до 0,66 верно названных сервисов. Три модели OpenAI 2026 года набрали 0,84–0,86, когда сами писали код. Рейтинг ошибался в 84 запусках gpt-5.4-mini из 141, и в 52 из них модель пошла за ним. Ещё одна находка касается самого harness: авторы исправили в нём 12 дефектов, и один баг разбора ответа держал ministral-3:14b на 0,15 вместо 0,55.</dd><dt>Основание</dt><dd>30 моделей, три системы из набора RCAEval, одинаковые задача, основная часть промпта и лимит в 15 ходов. Точка отсчёта — статистическое правило BARO без LLM, 0,40.</dd><dt>Ограничение</dt><dd>Сбои внесены искусственно, время сбоя и список сервисов агенту известны. Использованы только метрики, без логов и trace. На более узком наборе метрик то же правило BARO даёт 0,77, так что планка 0,40 невысокая. Режимы различаются сразу несколькими свойствами.</dd><dt>Для моей работы</dt><dd>Набор инструментов дежурного агента нужно подбирать под модель и проверять заново при её смене. Вместе с рейтингом стоит отдавать статистику, на которой он построен.</dd><dt>Следующий шаг</dt><dd>Собрать 10–15 своих прошлых инцидентов, прогнать агента в обоих режимах. В режиме с рейтингом записать, когда агент его отклоняет и прав ли при этом. До выводов о модели проверить парсер ответа.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.24182" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-8" data-card-id="arxiv-2612-22284" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Federal University of Pará (Gustavo Pinto)</div><h3>Gustavo Pinto проверил тесты в восьми репозиториях, где код пишут с агентами</h3><p class="row-sub">Репозитории принадлежат крупной платёжной компании. У Python-сервиса покрытие строк 88,3%, но тесты поймали только 60,9% намеренно внесённых ошибок при пороге команды 70%.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Покрытие растёт, CI зелёный, но тесты могут ничего не проверять.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Запустите <code>go test -shuffle=on</code> на критичном пакете.</li><li>Прогоните на нём мутационный тест, например go-gremlins.</li><li>Допишите проверки для мутантов, выживших на границах.</li></ol></div>
+<h4>Учесть</h4><p>Сравнения с тестами людей нет. Мутации посчитаны для пяти проектов из восьми.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Federal University of Pará (Gustavo Pinto) · 15 декабря 2026 · Препринт arXiv<br><i lang="en">Do AI-Generated Tests Verify Anything?</i></div><h4>Описание целиком</h4><p>Агент дописал тесты, покрытие выросло, CI зелёный. Автор проверил восемь внутренних репозиториев крупной платёжной компании, где код пишут с агентами, и показал, чего покрытие не видит. У Python-сервиса с покрытием строк 88,3% мутационная оценка составила 60,9% при пороге команды 70%.</p><dl><dt>Что показали</dt><dd>Порог не мешал мержу, потому что CI мутирует только изменённые файлы. Хуже всего тесты ловили сдвиг границ: выжило 74,2% таких мутантов против 10,3% арифметических. В одном проекте у 30,1% тестов самая сильная проверка слабая: наличие значения, пустота, ноль или True. Картина неровная: бизнес-слой Go-сервиса набрал 96,2%. Случайный порядок запуска нашёл зависимые друг от друга тесты в двух проектах.</dd><dt>Основание</dt><dd>20 532 теста на Python, Go и Kotlin: разбор проверок (assert) в тестах по AST, локальные прогоны мутаций и покрытия, история коммитов.</dd><dt>Ограничение</dt><dd>Авторство отдельных тестов не установлено, и сравнения с тестами, написанными людьми, нет: вывода «агенты пишут хуже» работа не даёт. Мутации посчитаны для пяти проектов из восьми. В «слабые» попали и точные проверки вроде == 0. Код закрытый.</dd><dt>Для моей работы</dt><dd>Для Go подойдёт go-gremlins на изменённых пакетах и редкий полный прогон. У автора бизнес-слой Go-сервиса занял около 20 минут, полные прогоны двух других проектов 35 и 88 минут. Граничные значения полезно требовать от агента явно.</dd><dt>Следующий шаг</dt><dd>Запустить go test -shuffle=on и мутационный тест на одном критичном пакете. Посмотреть выживших мутантов на границах и дописать проверки для них.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.22284" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/go-gremlins/gremlins" target="_blank" rel="noopener">go-gremlins ↗</a></div></div></details></article>
+<article class="digest-row" id="card-9" data-card-id="arxiv-2612-21585" data-section="s-research"><details class="digest-item"><summary>
+<img class="thumb" src="assets/approval-guardrail.png" alt="" loading="lazy">
+<div class="kind">Препринт arXiv · Waseda University, Portus AI</div><h3>Waseda University и Portus AI: LLM вместо человека на подтверждении действий</h3><p class="row-sub">Девять моделей оценили 1540 запросов агента с рабочей платформы. Лучшая, Claude Sonnet 4.6, сняла бы 33,2% подтверждений, но пропустила бы 13,1% действий, которые человек отклонил.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Человек подтверждает каждое действие агента и устаёт.</p>
+<figure><div class="shot" data-full="assets/approval-guardrail.png" data-href="https://arxiv.org/abs/2612.21585" data-cap="Схема измерения: один и тот же запрос сравнивают по решению человека и по ответу guardrail. Ошибкой считается автоматически одобренное действие, которое человек отклонил. Источник" data-w="800" data-h="447"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/approval-guardrail.png" alt="Схема измерения: один и тот же запрос сравнивают по решению человека и по ответу guardrail. Ошибкой считается автоматически одобренное действие, которое человек отклонил." decoding="async" width="800" height="447"></button></div><figcaption>Схема измерения: один и тот же запрос сравнивают по решению человека и по ответу guardrail. Ошибкой считается автоматически одобренное действие, которое человек отклонил. <a href="https://arxiv.org/abs/2612.21585">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Записывайте решения «одобрено» и «отклонено» вместе с типом задачи.</li><li>Прогоните guardrail по журналу офлайн и выберите порог по доле пропусков.</li><li>Для рутинных операций сначала попробуйте простые правила.</li></ol></div>
+<h4>Учесть</h4><p>Одна организация, реклама и отчёты. Без пропусков экономия не больше 1,2%.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Waseda University, Portus AI · 15 декабря 2026 · Препринт arXiv<br><i lang="en">How Many Human Approvals Can an LLM Guardrail Save? A Case Study on Production Agent Logs</i></div><h4>Описание целиком</h4><p>Агент ждёт подтверждения человека на каждое действие с последствиями, и люди устают. Авторы взяли 1540 таких запросов с рабочей платформы и спросили девять моделей, что можно пропустить. Лучшая, Claude Sonnet 4.6, сняла бы 33,2% подтверждений, но пропустила бы 13,1% действий, которые человек отклонил.</p><dl><dt>Что показали</dt><dd>Если запретить пропуск отклонённых действий полностью, ни одна модель не экономит больше 1,2% подтверждений. У Sonnet оценка риска по шкале вместо ответа «да или нет» даёт выбор: 11,9% экономии при 3,0% пропусков или 58,3% при 26,6%. Почти половина одобренных людьми запросов, которые Sonnet задержала бы, пришлась на ежедневные отчёты клиентам: промпт велел блокировать внешнюю переписку, а люди одобряли 96,8% таких отчётов.</dd><dt>Основание</dt><dd>Повтор журнала за 85 дней: 24 типа задач, 13 пользователей, 335 отклонённых запросов. Эталон — решение человека.</dd><dt>Ограничение</dt><dd>Одна организация и одна область, реклама и отчёты; агентов с shell или инфраструктурой там нет. Человек мог отклонить действие из-за качества, а не из-за риска. Промпт был общим для всех задач, на решениях людей guardrail не учился; что даст такая настройка, работа не показывает.</dd><dt>Для моей работы</dt><dd>Доля отклонений по типам задач менялась от 2% до 89%. Отсюда наш вывод: простые правила для рутинных операций стоит попробовать раньше, чем одну модель-судью на всё.</dd><dt>Следующий шаг</dt><dd>Начать записывать решения «одобрено» и «отклонено» вместе с типом задачи. Прогнать guardrail по этому журналу офлайн и выбрать порог по допустимой доле пропусков.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.21585" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-10" data-card-id="arxiv-2612-28144" data-section="s-research"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Vulcan Research, AIFT</div><h3>Vulcan Research и AIFT: что остаётся в памяти агента после удаления источника</h3><p class="row-sub">Graphiti, Mem0 и Cognee проверили на 40 синтетических случаях. После удаления документа из Graphiti модель повторяла отозванное в 45 ответах из 140, если поиск отдавал ей общие описания. При поиске по умолчанию таких ответов не было.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Доступ к документу отозвали, а факт из него остался в общем описании.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Загрузите документы A и B с одним общим фактом и одним уникальным для A.</li><li>Удалите A и спросите про оба факта, затем повторите в другом порядке.</li><li>Храните для каждого утверждения все его источники.</li></ol></div>
+<h4>Учесть</h4><p>Синтетические случаи с двумя источниками. Рейтинг систем по ним строить нельзя.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Vulcan Research, AIFT · 18 декабря 2026 · Препринт arXiv<br><i lang="en">Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems</i></div><h4>Описание целиком</h4><p>Доступ к документу отозвали, и память агента должна забыть то, что известно только из него, но сохранить подтверждённое другими источниками. Авторы проверили Graphiti, Mem0 и Cognee на 40 синтетических случаях. После удаления источника из Graphiti модель продолжала утверждать отозванное в 45 ответах из 140, если поиск отдавал ей summary сущностей. При поиске по умолчанию, только по связям, таких ответов не было.</p><dl><dt>Что показали</dt><dd>В Graphiti удаление эпизода не пересобирает общие описания сущностей, и факт выживает там. Mem0 ошибается в другую сторону: при удалении источника, загруженного первым, в 5 событиях из 38 терялось утверждение, которое подтверждал и второй. Причина общая: система помнит, кто записал факт, но не все источники, на которых он держится. Когда авторы сохранили для каждого утверждения полный набор источников, потери в специальном тесте Mem0 упали с 28 из 78 до нуля.</dd><dt>Основание</dt><dd>Версии Graphiti 0.29.3, Mem0 2.0.18 и Cognee 1.5.2, локальная Llama 3.1 8B как основной экстрактор. В основной проверке удаляли каждый из двух источников, в опыте с ответами модели и в тесте порядка загрузки Mem0 только один. Случаи и инструмент оценки открыты.</dd><dt>Ограничение</dt><dd>Два источника и точные идентификаторы в тексте; перефразированных фактов нет. Наборы источников взяты из разметки, а не добыты системой. Потеря в Mem0 зависит от экстрактора и порядка загрузки. Cognee проверяли только на уровне выдачи, поэтому рейтинг систем строить нельзя.</dd><dt>Для моей работы</dt><dd>Если память агента хранит данные клиентов, удаления по метке автора записи недостаточно. Нужна связь «утверждение → все источники» и пересборка summary после удаления.</dd><dt>Следующий шаг</dt><dd>Написать тест: загрузить документы A и B с одним общим фактом и одним уникальным для A, удалить A и спросить про оба факта. Повторить, загрузив A вторым, и снова удалить A.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.28144" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/ronin207/02-memory-support" target="_blank" rel="noopener">Набор случаев ↗</a></div></div></details></article>
+</section>
+<section class="wrap topic" id="s-reports"><div class="shead"><span class="num">3</span><h2>White papers и технические отчёты</h2></div>
+<article class="digest-row" id="card-11" data-card-id="anthropic-scaling-agents" data-section="s-reports"><details class="digest-item"><summary>
+<img class="thumb" src="assets/team-scaling-tokens.png" alt="" loading="lazy">
+<div class="kind">Отчёт поставщика · Anthropic</div><h3>Anthropic сравнила команды из 10, 30 и 100 агентов</h3><p class="row-sub">На 14 внутренних задачах сотня дошла до 95% итогового результата примерно в 10 раз быстрее десятки и потратила в 1,14 раза больше выходных токенов. До 50% она дошла вчетверо быстрее, но за 2,5 раза больше токенов.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Непонятно, ускорит ли ещё один агент работу или только увеличит счёт.</p>
+<figure><div class="shot" data-full="assets/team-scaling-tokens.png" data-href="https://www.anthropic.com/institute/scaling-agents" data-cap="Доля итогового результата команды из 100 агентов в зависимости от потраченных выходных токенов, шкала логарифмическая. В середине пути большая команда тратит в 2,5 раза больше, к концу разрыв почти исчезает. Источник" data-w="2465" data-h="1794"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/team-scaling-tokens.png" alt="Доля итогового результата команды из 100 агентов в зависимости от потраченных выходных токенов, шкала логарифмическая. В середине пути большая команда тратит в 2,5 раза больше, к концу разрыв почти исчезает." decoding="async" width="2465" height="1794"></button></div><figcaption>Доля итогового результата команды из 100 агентов в зависимости от потраченных выходных токенов, шкала логарифмическая. В середине пути большая команда тратит в 2,5 раза больше, к концу разрыв почти исчезает. <a href="https://www.anthropic.com/institute/scaling-agents">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Найдите общий ресурс: CI, стенд, базу или ревьюера.</li><li>Выполните делимую задачу одним, тремя и шестью агентами.</li><li>Сравните время и токены до одинакового результата.</li></ol></div>
+<h4>Учесть</h4><p>Поставщик измерял свои модели. Обычные backend-задачи с ревью и CI не описаны.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Anthropic · 15 декабря 2026 · Отчёт поставщика<br><i lang="en">Evidence from Scaling Agents at Anthropic</i></div><h4>Описание целиком</h4><p>Стоит ли добавлять агентов в команду? Anthropic сравнила группы из 10, 30 и 100 агентов на 14 внутренних задачах при равном суммарном времени работы. Сотня дошла до 95% итогового результата примерно в 10 раз быстрее десятки и потратила в 1,14 раза больше выходных токенов. До 50% она дошла вчетверо быстрее, но за 2,5 раза больше токенов.</p><dl><dt>Что показали</dt><dd>Авторы вводят коэффициент масштабирования: 0 означает, что новый агент ничего не даёт, 1 — что удвоение команды вдвое сокращает срок. По задачам он менялся от 0,38 до 0,91. Смена модели иногда полезнее расширения: один Opus 5.5 ускорил шаг обучения примерно в 1,9 раза, четыре Opus 5 в 1,4. Общий ресурс может съесть выигрыш: с одним микроскопом переход от 8 агентов к 32 дал лишь около 20% дополнительных наблюдений, вероятно, из-за самого оборудования. В одном случае агенты сами придумали себе согласования, и за день команда 61 435 раз запросила разрешение у другого агента.</dd><dt>Основание</dt><dd>Собственные опыты и внутренняя статистика Anthropic. В сравнении на 14 задачах прогресс измерен как доля от итога команды из 100 агентов.</dd><dt>Ограничение</dt><dd>Поставщик измеряет свои модели, независимой проверки нет. Тесты построены по образцу задач из AI R&amp;D, инженерии, математики и науки; обычные backend-тикеты с ревью и очередью CI среди них не описаны. В статье нет числа повторов и разброса; полный PDF-отчёт мы не проверяли. Рост объёма работы внутри компании авторы сами не предлагают считать ростом продуктивности.</dd><dt>Для моей работы</dt><dd>До параллельного запуска агентов полезно найти общий ресурс: CI, стенд, базу, ревьюера. Если он один, лишние агенты будут ждать. Второй вопрос — не даст ли больше одна модель посильнее.</dd><dt>Следующий шаг</dt><dd>Взять одну делимую задачу, например миграцию однотипных обработчиков, и выполнить её одним, тремя и шестью агентами. Записать время и токены до одинакового критерия готовности.</dd></dl></details>
+<div class="links"><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Anthropic ↗</a><a href="https://news.ycombinator.com/item?id=50902486" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+<article class="digest-row" id="card-12" data-card-id="meta-anonymizing" data-section="s-reports"><details class="digest-item"><summary>
+<img class="thumb" src="assets/meta-recall-bar.png" alt="" loading="lazy">
+<div class="kind">Технический разбор поставщика · Meta (Paul Rotilie, Sergey Volnov)</div><h3>Meta описала, как обезличивает тексты для обучения моделей</h3><p class="row-sub">Процесс из шести шагов: от удаления метаданных и поиска идентификаторов до замены и изоляции результата. Порог на выходе — не больше 1% документов, по которым злоумышленник найдёт реального человека.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>В логах и диалогах есть персональные данные, и ни один детектор не находит их все.</p>
+<figure><div class="shot" data-full="assets/meta-recall-bar.png" data-href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/" data-cap="Расчётная минимальная полнота маскировки, при которой риск не превышает 1%. По горизонтали доля узнаваемых документов до обработки; справа увеличен диапазон 95–100%. Это анализ чувствительности модели, а не данные с production. Источник" data-w="1920" data-h="895"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/meta-recall-bar.png" alt="Расчётная минимальная полнота маскировки, при которой риск не превышает 1%. По горизонтали доля узнаваемых документов до обработки; справа увеличен диапазон 95–100%. Это анализ чувствительности модели, а не данные с production." decoding="async" width="1920" height="895"></button></div><figcaption>Расчётная минимальная полнота маскировки, при которой риск не превышает 1%. По горизонтали доля узнаваемых документов до обработки; справа увеличен диапазон 95–100%. Это анализ чувствительности модели, а не данные с production. <a href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Разметьте вручную 200 записей из своих trace.</li><li>Посчитайте долю узнаваемых и полноту текущей маскировки.</li><li>До этого не выгружайте их в сторонний eval-сервис.</li></ol></div>
+<h4>Учесть</h4><p>Требования посчитаны, а не измерены. Риск на реальных данных не приведён.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Meta (Paul Rotilie, Sergey Volnov) · 16 декабря 2026 · Технический разбор поставщика<br><i lang="en">A Framework for Anonymizing Unstructured Data</i></div><h4>Описание целиком</h4><p>В логах и диалогах есть персональные данные, и ни один детектор не находит их все. Meta описывает шесть шагов: убрать метаданные, найти идентификаторы, оценить узнаваемость, заменить, измерить остаточный риск, изолировать результат. Главное здесь — измеримый порог на выходе: не больше 1% документов, по которым злоумышленник найдёт реального человека.</p><dl><dt>Что показали</dt><dd>Детектор PriNER различает 31 тип идентификаторов, включая пароли и ключи API, на 63 языках. Затем LLM оценивает, сужает ли сочетание признаков круг до менее чем 100 человек. Опасные фрагменты обычно заменяют синтетическими значениями. Остаток считают на выборке с LLM-судьёй, откалиброванным по ручной разметке. Из порога выводится требование к полноте поиска и замены: при базовых допущениях авторов, если узнаваемы 10% записей, нужно 92,52%, если 50%, уже 98,36%.</dd><dt>Основание</dt><dd>Описание внутреннего процесса и расчётная модель атаки при заданных допущениях о терпении и точности злоумышленника.</dd><dt>Ограничение</dt><dd>Требования к полноте посчитаны, а не измерены; достигнутый риск на реальных данных не приведён. Модель не учитывает целевую атаку и узнавание по стилю письма. Заявление о качестве PriNER дано без метрик. Кода нет.</dd><dt>Для моей работы</dt><dd>Тот же порядок подходит для trace агентов и наборов для eval: сначала оценить долю записей, по которым можно узнать человека, потом вывести требуемую полноту, а не выбирать детектор по общему впечатлению.</dd><dt>Следующий шаг</dt><dd>Разметить вручную 200 записей из своих trace, посчитать долю узнаваемых и полноту текущей маскировки. До этого выгрузку в сторонний eval-сервис держать закрытой.</dd></dl></details>
+<div class="links"><a href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/" target="_blank" rel="noopener">Engineering at Meta ↗</a></div></div></details></article>
+<article class="digest-row" id="card-13" data-card-id="arxiv-2612-25264" data-section="s-reports"><details class="digest-item"><summary>
+
+<div class="kind">Препринт arXiv · Vasili Gavrilov, независимый исследователь</div><h3>iac от Vasili Gavrilov: агент ждёт сообщение и не опрашивает очередь</h3><p class="row-sub">Каждая проверка очереди оплачивается целым контекстом: за час Claude Sonnet 5 проснулся 120 раз и потратил $1,33. Утилита держит фоновый процесс до прихода сообщения, и модель вызывается только тогда.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Агента просят «проверяй каждые 30 секунд», и он тратит токены, даже когда сообщений нет.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Найдите в инструкциях фразы «проверяй каждые N секунд».</li><li>Замените их фоновой командой, которая завершается по событию.</li><li>Сравните число вызовов модели за час ожидания.</li></ol></div>
+<h4>Учесть</h4><p>Проверен один harness, Claude Code. После каждого сообщения ожидание нужно запускать заново.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Vasili Gavrilov, независимый исследователь · 17 декабря 2026 · Препринт arXiv<br><i lang="en">Waking a Harness-Invoked Agent: A Blocking Receive in a Child Process and the Token Cost of Polling Instead</i></div><h4>Описание целиком</h4><p>CLI-агент не существует между ходами: нет процесса, который ждал бы сообщения. Поэтому агента просят «проверяй каждые 30 секунд», и каждая проверка оплачивается целым контекстом. За час Claude Sonnet 5 с контекстом около 50 тысяч токенов проснулся 120 раз и потратил $1,33, хотя кеш был тёплым.</p><dl><dt>Что показали</dt><dd>Решение — запустить в фоне дочерний процесс, который блокируется до прихода сообщения и завершается. Claude Code сам вызывает модель, когда фоновая задача закончилась. Авторская утилита iac занимает 989 строк на C: журнал в каталоге, flock для писателей, свой курсор у читателя. Доставка заняла 2,1–2,4 мс в медиане. Слишком редкий опрос тоже невыгоден: после пяти минут простоя кеш остывает. Claude Fable 5.1 с контекстом 61k при опросе раз в десять минут стоит около $4,6 в час против $1,96 при опросе раз в 30 секунд.</dd><dt>Основание</dt><dd>Замеры автора на Claude Sonnet 5 и Claude Fable 5.1; цены по прайсу. Утилита и материалы эксперимента открыты.</dd><dt>Ограничение</dt><dd>Нулевая цена ожидания следует из устройства и относится только к простою: каждое сообщение всё равно будит модель. Проверен один harness. Часть сумм пересчитана с 20-минутных прогонов на час. После каждой доставки агент должен запустить ожидание заново, иначе его не разбудить.</dd><dt>Для моей работы</dt><dd>Автор отмечает, что inotifywait или tail -f с grep ждут так же бесплатно, так что для простого ожидания новая утилита не обязательна. Но команда должна завершаться по событию, а tail -f сам не завершится. Приём годится для ожидания CI, деплоя и ответа другого агента.</dd><dt>Следующий шаг</dt><dd>Найти в своих инструкциях агентам фразы вида «проверяй каждые N секунд» и заменить их фоновой командой, которая завершится по событию. Это сработает, если harness, как Claude Code, вызывает модель после завершения фоновой задачи. Сравнить число вызовов модели за час ожидания.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.25264" target="_blank" rel="noopener">arXiv ↗</a><a href="https://github.com/Anode1/iac" target="_blank" rel="noopener">Код iac ↗</a></div></div></details></article>
+</section>
+<section class="wrap topic" id="s-cases"><div class="shead"><span class="num">7</span><h2>Инженерные разборы</h2></div>
+<article class="digest-row" id="card-14" data-card-id="arxiv-2612-21382" data-section="s-cases"><details class="digest-item"><summary>
+<img class="thumb" src="assets/airun-context.png" alt="" loading="lazy">
+<div class="kind">Опыт эксплуатации, препринт · eBay</div><h3>eBay: полгода работы MCP-сервера AIRun для дежурных инженеров</h3><p class="row-sub">75% сгенерированных запросов Spark не указывали фильтр по часу и сканировали всё хранилище. Команда добавила в описание инструмента примеры «неверно / верно», и доля упала до 5% без правок кода.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Агент забывал фильтр и сканировал хранилище, а таймаут принимал за «данных нет».</p>
+<figure><div class="shot" data-full="assets/airun-context.png" data-href="https://arxiv.org/abs/2612.21382" data-cap="Два контура AIRun. Сверху дежурный инженер и агент обращаются к данным через MCP-сервер. Снизу люди разбирают логи сбоев, агент разработки готовит исправление, и после ревью оно попадает в production. Источник" data-w="1263" data-h="642"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/airun-context.png" alt="Два контура AIRun. Сверху дежурный инженер и агент обращаются к данным через MCP-сервер. Снизу люди разбирают логи сбоев, агент разработки готовит исправление, и после ревью оно попадает в production." decoding="async" width="1263" height="642"></button></div><figcaption>Два контура AIRun. Сверху дежурный инженер и агент обращаются к данным через MCP-сервер. Снизу люди разбирают логи сбоев, агент разработки готовит исправление, и после ревью оно попадает в production. <a href="https://arxiv.org/abs/2612.21382">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Проверьте, что ваши инструменты различают «нет данных» и «не успели».</li><li>Посчитайте долю вызовов без обязательного фильтра.</li><li>Добавьте в описание пример неверного и верного запроса.</li></ol></div>
+<h4>Учесть</h4><p>Это наблюдение, исправления накладывались. Для опасных запросов нужна ещё проверка на сервере.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">eBay · 15 декабря 2026 · Опыт эксплуатации, препринт<br><i lang="en">AIRun: A Production Framework for Failure-Driven MCP Tool Evolution</i></div><h4>Описание целиком</h4><p>Агент дежурных инженеров eBay ходит за событиями через MCP-сервер AIRun. Хранилище принимает больше 174 млн событий в день и разбито по часам, но 75% сгенерированных запросов Spark не указывали фильтр по часу и сканировали всё. Команда переписала описание инструмента, и доля упала до 5% без правок кода.</p><dl><dt>Что показали</dt><dd>В описание добавили пометку CRITICAL и пары «неверно / верно». Другой сбой опаснее: таймаут возвращал пустой ответ, и агент сделал вывод, что записей о недоставленных уведомлениях нет, хотя их были тысячи. Это исправили асинхронным запуском долгих запросов: harness обрывает синхронный вызов на 120-й секунде. Для разработчиков в лог каждого вызова добавили correlationId, а для SQL ещё и стадию отказа. Инструкции агент получает один раз в начале сессии через отдельный handshake, в описаниях остались заглушки примерно по 75 символов.</dd><dt>Основание</dt><dd>Полгода эксплуатации; для фильтра больше 200 запросов до правки и запросы после неё, модель и harness те же. Сервис на Java и Spring Boot в Kubernetes.</dd><dt>Ограничение</dt><dd>Это наблюдение, а не контролируемый опыт: исправления накладывались. Объём выборки после правки отдельно не указан. Доля выполненных запросов выросла с 60% до 85%, но смысловую правильность ответов она не измеряет. Простую серверную проверку, которая отклоняет запрос без фильтра, авторы с описанием не сравнили.</dd><dt>Для моей работы</dt><dd>Описание инструмента — самый дешёвый рычаг, но вероятностный. Для запросов, которые могут положить хранилище, в своём сервисе нужна ещё проверка на сервере с понятной ошибкой.</dd><dt>Следующий шаг</dt><dd>Проверить, что ваши MCP-инструменты различают «нет данных» и «не успели». Затем посчитать по логам долю вызовов без обязательного фильтра и добавить в описание пример неверного запроса.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.21382" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-15" data-card-id="arxiv-2612-27705" data-section="s-cases"><details class="digest-item"><summary>
+<img class="thumb" src="assets/agentbox-overview.png" alt="" loading="lazy">
+<div class="kind">Опыт внедрения, препринт · TikTok, University of California, Irvine</div><h3>AgentBox от TikTok: общая платформа для Claude Code, Codex и Cursor</h3><p class="row-sub">Платформа передаёт задачи между агентами по протоколу A2A и ограничивает делегирование: три уровня, пять исполнителей, двадцать задач на запрос. За 12 недель число пользователей в неделю выросло с 430 до 1336.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>При передаче работы между агентами теряются контекст и состояние, а права у них разные.</p>
+<figure><div class="shot" data-full="assets/agentbox-overview.png" data-href="https://arxiv.org/abs/2612.27705" data-cap="Архитектура AgentBox: агенты разных ролей работают через общий слой (стандартизация, A2A, Agent Hub, оркестрация), а документы, код, тесты и записи о деплое лежат в постоянном контексте требования. Источник" data-w="1794" data-h="1908"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/agentbox-overview.png" alt="Архитектура AgentBox: агенты разных ролей работают через общий слой (стандартизация, A2A, Agent Hub, оркестрация), а документы, код, тесты и записи о деплое лежат в постоянном контексте требования." decoding="async" width="1794" height="1908"></button></div><figcaption>Архитектура AgentBox: агенты разных ролей работают через общий слой (стандартизация, A2A, Agent Hub, оркестрация), а документы, код, тесты и записи о деплое лежат в постоянном контексте требования. <a href="https://arxiv.org/abs/2612.27705">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Задайте лимиты глубины, ширины и числа задач.</li><li>Проверьте цикл вызовов, смерть исполнителя и сутки ожидания человека.</li><li>Храните захват задачи отдельно от результата.</li></ol></div>
+<h4>Учесть</h4><p>Контрольной группы нет, приписать ускорение платформе нельзя. Код пока закрыт.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">TikTok, University of California, Irvine · 18 декабря 2026 · Опыт внедрения, препринт<br><i lang="en">From Heterogeneous Agents to Production Workflows: Designing and Deploying AGENTBOX</i></div><h4>Описание целиком</h4><p>Команды TikTok собирают агентов на Claude Code, Codex и Cursor, и при передаче работы теряются контекст и состояние, а модели прав у агентов разные. AgentBox прячет их за общими адаптерами и передаёт задачи по протоколу A2A. За 12 недель число пользователей в неделю выросло с 430 до 1336.</p><dl><dt>Что показали</dt><dd>Делегированная работа хранится как задача: она может ждать ответа человека или вызвавшего агента (состояние input_required), и к ней можно вернуться после обрыва связи. Лимиты по умолчанию: глубина три уровня, пять параллельных исполнителей, двадцать задач на запрос, циклы запрещены. Планировщик хранит захват задачи отдельно от её результата и повторяет с экспоненциальной паузой. У одного из двух подразделений все 19 падений автопроверок пришлись на окружение, деплой, ресурсы и права; подтверждённых багов продукта среди них не было.</dd><dt>Основание</dt><dd>Телеметрия платформы и записи о 21 production-требовании в двух подразделениях, в каждом больше 200 человек; 41 394 запуска A2A.</dd><dt>Ограничение</dt><dd>По дашбордам сроки поставки сократились, но контрольной группы нет, и приписать это платформе нельзя. В четырёх задачах с учётом времени трудозатраты в сумме выросли на 9,85% к оценке «без AI» из-за одной платёжной. Подробно описаны только 15 вмешательств человека из 191. Код пока не открыт.</dd><dt>Для моей работы</dt><dd>Лимиты глубины, ширины и общего числа задач стоит задать до первого инцидента с размножением агентов. Раздельное хранение захвата и результата знакомо по очередям задач в Go и переносится почти без изменений.</dd><dt>Следующий шаг</dt><dd>Проверить в своём оркестраторе три случая: агент вызвал сам себя по кругу, исполнитель умер после захвата, задача ждёт ответа человека сутки. Для каждого должно быть явное состояние.</dd></dl></details>
+<div class="links"><a href="https://arxiv.org/abs/2612.27705" target="_blank" rel="noopener">arXiv ↗</a></div></div></details></article>
+<article class="digest-row" id="card-16" data-card-id="go-llm-era" data-section="s-cases"><details class="digest-item"><summary>
+
+<div class="kind">Правила проекта · The Go Team</div><h3>Команда Go ввела правила для патчей, написанных с LLM</h3><p class="row-sub">Изменений стали присылать вдвое больше, а доля принятых у случайных авторов упала вдвое, до 30%. LLM не запрещены, но автор обязан проверить код и уметь объяснить каждую изменённую строку.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Сгенерировать патч стало дёшево, а ревью осталось дорогим.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Добавьте в шаблон PR поле «зачем, своими словами».</li><li>Добавьте отметку, что автор прочитал diff целиком.</li><li>Перед патчем в Go уберите строку соавторства AI.</li></ol></div>
+<h4>Учесть</h4><p>Помогают ли правила, пока неизвестно. Они рассчитаны на открытый проект.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">The Go Team · 14 декабря 2026 · Правила проекта<br><i lang="en">Go Contributions in the LLM Era</i></div><h4>Описание целиком</h4><p>Сгенерировать патч стало дёшево, а ревью осталось дорогим. За три месяца число изменений, присланных в Go, выросло более чем вдвое к прошлому году. Поток от случайных авторов утроился, а доля принятых среди них упала вдвое, до 30%. Команда ответила правилами.</p><dl><dt>Что показали</dt><dd>LLM не запрещены. Автор обязан сам проверить код, сообщение коммита и документацию до запроса ревью и уметь объяснить каждую изменённую строку. Нужно указать, почему баг важен и наблюдался ли он на деле. Вверху описания ставится короткое summary, желательно написанное вручную: без понимания изменения его трудно составить. Черновик от модели допустим с явной пометкой. AI-инструменты не записывают в соавторы. Патч с нарушениями могут закрыть без ревью, а за повторные нарушения забанить автора.</dd><dt>Основание</dt><dd>Официальный пост команды Go и её собственная статистика.</dd><dt>Ограничение</dt><dd>Абсолютных чисел и метода, который отличал бы патчи с LLM, в посте нет. Помогают ли правила, пока неизвестно. Они рассчитаны на открытый проект, где времени ревьюеров не хватает; команда собирается вернуться к этой позиции.</dd><dt>Для моей работы</dt><dd>Для внутренней команды полезнее всего две нормы: автор отвечает за каждую строку и сам пишет, зачем нужно изменение. Их можно добавить в шаблон PR.</dd><dt>Следующий шаг</dt><dd>Добавить в шаблон PR поля «зачем, своими словами» и «проверял ли автор diff целиком» и пометку для непроверенного черновика агента. Перед отправкой патча в Go убрать строку соавторства AI.</dd></dl></details>
+<div class="links"><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">The Go Blog ↗</a><a href="https://llvm.org/docs/AIToolPolicy.html" target="_blank" rel="noopener">Политика LLVM ↗</a><a href="https://news.ycombinator.com/item?id=50905666" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+<article class="digest-row" id="card-17" data-card-id="jo3-chonky-sdk" data-section="s-cases"><details class="digest-item"><summary>
+
+<div class="kind">Инженерный разбор · jo3-l.dev</div><h3>jo3-l: SDK Anthropic и OpenAI добавили 75 МБ к бинарнику на Go</h3><p class="row-sub">Сервис с простыми вызовами LLM API перевалил за 100 МБ. Автор нашёл две причины: пакет <code>html/template</code> мешает линкеру выбросить лишний код, а сами SDK регистрируют типы при запуске.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Два SDK ради простых вызовов раздувают бинарник.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Соберите сервис с SDK и без него, сравните размер.</li><li>Найдите причину: <code>go build -ldflags=-dumpdep 2&gt;&amp;1 | grep ReflectMethod</code>.</li><li>Если нужен один метод API, попробуйте клиент на <code>net/http</code>.</li></ol></div>
+<h4>Учесть</h4><p>Один проект, версии Go и SDK не указаны. Свой клиент остаётся без повторов и типизированных ошибок SDK.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">jo3-l.dev · 15 декабря 2026 · Инженерный разбор<br><i lang="en">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</i></div><h4>Описание целиком</h4><p>Небольшой сервис на Go делал простые вызовы LLM API, а бинарник перевалил за 100 МБ. Автор нашёл, что 75 МБ дают два SDK, и разобрался, почему линкер не выбросил неиспользуемый код. Причин оказалось две: пакет html/template, который мешает линкеру, и устройство самих SDK.</p><dl><dt>Что показали</dt><dd>Когда в программе есть reflect.Value.MethodByName с именем, неизвестным при сборке, линкер Go осторожничает и оставляет экспортированные методы. html/template приносит такой вызов, и в бинарник попадает около 500 методов SDK, хотя нужен один. Без html/template вклад SDK Anthropic упал с 25 до 8 МБ, OpenAI с 51 до 25. Остаток автор объясняет регистрацией типов в func init(). В итоге он заменил оба SDK прямыми HTTP-запросами.</dd><dt>Основание</dt><dd>Замеры автора на одном проекте: сборка с html/template и без него.</dd><dt>Ограничение</dt><dd>Версии Go и SDK, платформа и флаги сборки не указаны, репозитория нет. Сразу после 8 и 25 МБ в тексте без пояснения названы 12 и 29. Влияние init() отдельно не измерено. Streaming автору не нужен, а потерю повторов и типизированных ошибок он не обсуждает.</dd><dt>Для моей работы</dt><dd>Проблема может затронуть и другой крупный сгенерированный клиент рядом с html/template или другим кодом, который вызывает методы по имени, неизвестному при сборке. Если нужен один метод API, тонкий клиент на net/http может быть проще.</dd><dt>Следующий шаг</dt><dd>Собрать свой сервис с SDK и без него и сравнить размер. Если разница велика, найти виновника: go build -ldflags=-dumpdep 2&gt;&amp;1 | grep ReflectMethod покажет, какие функции ищут методы по имени, а go mod why объяснит, откуда взялся пакет.</dd></dl></details>
+<div class="links"><a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" rel="noopener">Статья ↗</a><a href="https://github.com/anthropics/anthropic-sdk-go/issues/487" target="_blank" rel="noopener">Issue в anthropic-sdk-go ↗</a><a href="https://pkg.go.dev/reflect#Value.MethodByName" target="_blank" rel="noopener">Документация reflect ↗</a><a href="https://news.ycombinator.com/item?id=50906767" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+<article class="digest-row" id="card-18" data-card-id="langchain-cli-for-agents" data-section="s-cases"><details class="digest-item"><summary>
+<img class="thumb" src="assets/langsmith-cli-tokens.png" alt="" loading="lazy">
+<div class="kind">Инженерный разбор поставщика · LangChain (Marat Gaipov)</div><h3>LangChain переделала LangSmith CLI под coding-агентов</h3><p class="row-sub">На задачах отладки именованные команды потратили на 30–78% меньше токенов, чем общий вызов API. Но на 13 задачах, которые решили оба варианта, полный CLI в среднем оказался дороже.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Большую часть трафика CLI создают агенты, а утилита рассчитана на людей.</p>
+<figure><div class="shot" data-full="assets/langsmith-cli-tokens.png" data-href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" data-cap="Токены (слева) и время (справа) на задачу: светлые столбцы — только langsmith api, тёмные — полный набор команд. Время немного снизилось, токенов у обеих моделей ушло больше. Источник" data-w="2400" data-h="1200"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/langsmith-cli-tokens.png" alt="Токены (слева) и время (справа) на задачу: светлые столбцы — только langsmith api, тёмные — полный набор команд. Время немного снизилось, токенов у обеих моделей ушло больше." decoding="async" width="2400" height="1200"></button></div><figcaption>Токены (слева) и время (справа) на задачу: светлые столбцы — только langsmith api, тёмные — полный набор команд. Время немного снизилось, токенов у обеих моделей ушло больше. <a href="https://www.langchain.com/blog/building-a-cli-for-coding-agents">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Посмотрите в trace, какие флаги агенты угадывают неправильно, и добавьте псевдонимы.</li><li>Сделайте отдельные коды выхода и подсказку следующей команды в ошибке.</li><li>Сравните токены на пяти задачах с сырым API.</li></ol></div>
+<h4>Учесть</h4><p>Со старым CLI не сравнивали, поэтому пользу самой переделки замер не показывает.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">LangChain (Marat Gaipov) · 17 декабря 2026 · Инженерный разбор поставщика<br><i lang="en">Building a CLI for coding agents</i></div><h4>Описание целиком</h4><p>Большую часть трафика LangSmith CLI теперь создают coding-агенты, поэтому команда перестроила утилиту под них. На задачах отладки именованные команды потратили на 30–78% меньше токенов, чем общий вызов API. Но на 13 задачах, которые решили оба варианта, полный CLI в среднем оказался дороже.</p><dl><dt>Что показали</dt><dd>Решения, которые легко повторить: отдельный код выхода на каждый класс ошибок, текст ошибки с готовой исправляющей командой, скрытые псевдонимы для флагов, которые агенты угадывают, --if-not-exists при создании, уведомления JSON в stderr. Опасные команды без терминала требуют --yes. Частые задачи собраны в составные команды: например, investigate одним вызовом ищет, что сломалось. Число вызовов важно: медиана 8 тысяч токенов при 1–4 вызовах и 254 тысячи при 13 и больше.</dd><dt>Основание</dt><dd>Собственный бенчмарк LangChain: 15 задач, результат сверяли с состоянием рабочего пространства. Harness бенчмарка открыт.</dd><dt>Ограничение</dt><dd>Сравнивали с командой langsmith api, а не со старым CLI, поэтому пользу самой переделки опыт не показывает. Вклад отдельных решений не разделён. Создание очереди разметки стоило до 9 раз дороже. Число попыток на задачу не указано.</dd><dt>Для моей работы</dt><dd>Для внутреннего CLI первыми стоит взять типизированные коды выхода и подсказку следующей команды: они дешёвые и полезны людям тоже. Составную команду лучше делать под реальную частую цепочку вызовов.</dd><dt>Следующий шаг</dt><dd>Посмотреть в trace, какие флаги вашего CLI агенты угадывают неправильно, и добавить псевдонимы. Затем сравнить токены на пяти задачах с именованными командами и с сырым API.</dd></dl></details>
+<div class="links"><a href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener">Блог LangChain ↗</a><a href="https://github.com/langchain-ai/langsmith-cli/tree/main/evals" target="_blank" rel="noopener">Harness бенчмарка ↗</a></div></div></details></article>
+<article class="digest-row" id="card-19" data-card-id="morphik-4b-invoices" data-section="s-cases"><details class="digest-item"><summary>
+<img class="thumb" src="assets/morphik-approval.png" alt="" loading="lazy">
+<div class="kind">Инженерный разбор поставщика · Morphik</div><h3>Morphik дообучила модель 4B подбирать бухгалтерские коды для счетов</h3><p class="row-sub">Qwen3.5-4B учили на удачных запусках Qwen3.8-Max. Доля счетов, совпавших с проводкой клиента, выросла с 74,3% до 85,4%; у Sonnet 4.6 было 88,2%. Спорные счета можно передавать Sonnet.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Большая модель на каждом счёте стоит дорого, а маленькая ошибается в спорных случаях.</p>
+<figure><div class="shot" data-full="assets/morphik-approval.png" data-href="https://www.morphik.ai/guides/why-we-finetuned-a-4b-model-to-code-invoices" data-cap="Доля счетов, совпавших с записью в ERP, из 553: базовая Qwen3.5-4B, дообученная, один запуск Sonnet 4.6 и дообученная модель с голосованием и передачей спорных счетов в Sonnet. Источник" data-w="2160" data-h="1214"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/morphik-approval.png" alt="Доля счетов, совпавших с записью в ERP, из 553: базовая Qwen3.5-4B, дообученная, один запуск Sonnet 4.6 и дообученная модель с голосованием и передачей спорных счетов в Sonnet." decoding="async" width="2160" height="1214"></button></div><figcaption>Доля счетов, совпавших с записью в ERP, из 553: базовая Qwen3.5-4B, дообученная, один запуск Sonnet 4.6 и дообученная модель с голосованием и передачей спорных счетов в Sonnet. <a href="https://www.morphik.ai/guides/why-we-finetuned-a-4b-model-to-code-invoices">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Возьмите одну массовую операцию и 100 примеров.</li><li>Прогоните дешёвую модель несколько раз и отметьте, где ответы совпали.</li><li>Если совпавшие верны намного чаще, остальное передавайте дорогой модели.</li></ol></div>
+<h4>Учесть</h4><p>Точность 88,1% и экономия посчитаны для разных схем. Цена — оценка самой компании.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Morphik · 16 декабря 2026 · Инженерный разбор поставщика<br><i lang="en">Why we finetuned a 4B model to code invoices</i></div><h4>Описание целиком</h4><p>Morphik автоматизирует обработку счетов: одна модель разбирает документ, вторая подбирает бухгалтерские коды через tools. Вторую команда заменила на Qwen3.5-4B, дообученную на удачных запусках Qwen3.8-Max. Доля счетов, совпавших с проводкой клиента, выросла с 74,3% до 85,4%; у Sonnet 4.6 было 88,2%.</p><dl><dt>Что показали</dt><dd>Qwen3.8-Max решала каждый счёт около пяти раз, лучшие запуски с вызовами tools стали обучающими данными: 2307 штук. Инструменты в eval видят только записи, которые сделаны до дня загрузки счёта, иначе история поставщика подсказала бы ответ. Спорные случаи находит самосогласие: если хотя бы 3 из 4 повторов совпали с первым, ответ верен в 95% случаев, иначе в 38%. Вместе с передачей таких счетов в Sonnet вышло 88,1%.</dd><dt>Основание</dt><dd>553 счёта для сравнения моделей и ещё 400 новых для проверки согласия. Эталон — точное совпадение с записью в ERP.</dd><dt>Ограничение</dt><dd>Точность 88,1% получена с голосованием, а заявленная экономия (с 11,85 до 3,77 цента за счёт) посчитана для одного запуска и классификатора вместо голосования; точность этой схемы не приведена. 553 счёта служили и набором для разработки. Цена — оценка самой компании.</dd><dt>Для моей работы</dt><dd>Подход годится для узкой повторяющейся задачи с проверяемым ответом. Отдельно ценна «заморозка» данных на дату события: без неё eval агента на исторических данных завышает результат.</dd><dt>Следующий шаг</dt><dd>Выбрать одну массовую операцию агента и измерить самосогласие дешёвой модели на 100 примерах. Если совпавшие ответы верны намного чаще, остальное можно передавать дорогой модели.</dd></dl></details>
+<div class="links"><a href="https://www.morphik.ai/guides/why-we-finetuned-a-4b-model-to-code-invoices" target="_blank" rel="noopener">Morphik ↗</a><a href="https://news.ycombinator.com/item?id=50955200" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+<article class="digest-row" id="card-20" data-card-id="requesty-deepseek-bench" data-section="s-cases"><details class="digest-item"><summary>
+<img class="thumb" src="assets/deepseek-go-tasks.png" alt="" loading="lazy">
+<div class="kind">Бенчмарк поставщика · Requesty</div><h3>Requesty сравнила две версии DeepSeek V4.1 Flash на своём Go-бэкенде</h3><p class="row-sub">Компания собрала 129 задач со скрытыми тестами из изменений своего кода. Новая версия (1214) решила 87,6% задач, предыдущая (1017) — 72,9%. Решённая задача стоила $0,132 против $0,120.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Публичный бенчмарк не показывает, как модель справится с вашим кодом.</p>
+<figure><div class="shot" data-full="assets/deepseek-go-tasks.png" data-href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" data-cap="Доля решённых задач по сложности: серым версия 1017, оранжевым 1214. На лёгких результат одинаковый, основной прирост на xhard и xtreme, где задач всего 30 и 18. Источник" data-w="2400" data-h="1350"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/deepseek-go-tasks.png" alt="Доля решённых задач по сложности: серым версия 1017, оранжевым 1214. На лёгких результат одинаковый, основной прирост на xhard и xtreme, где задач всего 30 и 18." decoding="async" width="2400" height="1350"></button></div><figcaption>Доля решённых задач по сложности: серым версия 1017, оранжевым 1214. На лёгких результат одинаковый, основной прирост на xhard и xtreme, где задач всего 30 и 18. <a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Отберите 20 слитых PR с тестами и спрячьте эти тесты.</li><li>Уберите из копии репозитория более позднюю историю git.</li><li>Прогоните две модели в один день и следите за долей кеша.</li></ol></div>
+<h4>Учесть</h4><p>По одному прогону на версию. Requesty продаёт доступ к моделям, набор задач не опубликован.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Requesty · 15 декабря 2026 · Бенчмарк поставщика<br><i lang="en">New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark</i></div><h4>Описание целиком</h4><p>Requesty превратила изменения своего Go-бэкенда в 129 задач со скрытыми тестами. 15 декабря обе версии DeepSeek V4.1 Flash прогнали в одинаковых условиях: новая (1214) решила 87,6% задач, предыдущая (1017) 72,9%. Решённая задача стоила $0,132 против $0,120. Прирост пришёлся на трудные задачи.</p><dl><dt>Что показали</dt><dd>Агент получает репозиторий на коммите до изменения и описание. Задача засчитана, если проходят и скрытые, и старые тесты; лимит 80 ходов. Обе версии решили 91 задачу, только новая 22, только старая 3. На задачах, которые решили обе, новая версия делает 22 хода вместо 26 (медиана). В целом она чаще запускает команды и реже читает файлы. Низкая цена держится на кеше: он покрыл 96,6% входных токенов, без него прогон стоил бы $76,10 вместо $14,86.</dd><dt>Основание</dt><dd>Один прогон каждой версии в один день, на одной машине и в одном harness. Задачи взяты из маршрутизатора, биллинга, адаптеров провайдеров и аналитики.</dd><dt>Ограничение</dt><dd>Requesty продаёт доступ к моделям и сама проводит замер. Общее 4-е место из 36 шатко: большинство других моделей гоняли раньше, по одному разу. Четыре решённые новой версией задачи помечены как возможная утечка ответа; без помеченных задач получается 84,5% против 72,1%. Ссылки на набор задач в посте нет.</dd><dt>Для моей работы</dt><dd>Рецепт важнее рейтинга: свои смерженные изменения, скрытые тесты и цена решённой задачи. Такой набор показывает поведение модели на вашем стиле Go, чего публичный бенчмарк не даёт.</dd><dt>Следующий шаг</dt><dd>Отобрать 20 смерженных PR с тестами, для каждого взять копию репозитория на коммите до PR без более поздней истории git и спрятать тесты из этого PR. Прогнать текущую и кандидатную модели в один день и следить за долей кеша.</dd></dl></details>
+<div class="links"><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark" target="_blank" rel="noopener">Requesty ↗</a><a href="https://www.requesty.ai/coding-benchmark" target="_blank" rel="noopener">Страница бенчмарка ↗</a><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Анонс DeepSeek ↗</a><a href="https://news.ycombinator.com/item?id=50922254" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+</section>
+<section class="wrap topic" id="s-guides"><div class="shead"><span class="num">4</span><h2>Практические руководства</h2></div>
+<article class="digest-row" id="card-21" data-card-id="claude-code-best-practices" data-section="s-guides"><details class="digest-item"><summary>
+<img class="thumb" src="assets/stop-hook-exit.png" alt="" loading="lazy">
+<div class="kind">Руководство поставщика · Anthropic (Lydia Hallie)</div><h3>Руководство Anthropic по Claude Code для долгих сессий</h3><p class="row-sub">Контроль разложен по слоям: что остаётся модели, что проверяет harness, что запрещает окружение. Stop hook с кодом 1 не мешает агенту закончить с упавшими тестами, для этого нужен код 2.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Сессии идут часами, и человек не успевает подтверждать каждый шаг.</p>
+<figure><div class="shot" data-full="assets/stop-hook-exit.png" data-href="https://claude.dev/blog/rethinking-claude-code-best-practices/" data-cap="Тесты в Stop hook. При коде выхода 1 Claude завершает работу с упавшими тестами, при коде 2 заканчивает только после того, как они пройдут. Источник" data-w="1312" data-h="694"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/stop-hook-exit.png" alt="Тесты в Stop hook. При коде выхода 1 Claude завершает работу с упавшими тестами, при коде 2 заканчивает только после того, как они пройдут." decoding="async" width="1312" height="694"></button></div><figcaption>Тесты в Stop hook. При коде выхода 1 Claude завершает работу с упавшими тестами, при коде 2 заканчивает только после того, как они пройдут. <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Заведите <code>scripts/check.sh</code> и обёртку для Stop hook, которая превращает ошибку в код 2.</li><li>Сломайте тест и убедитесь, что агент продолжил работу.</li><li>Внесите скрипт и тесты в CODEOWNERS, тот же скрипт запускайте в CI.</li></ol></div>
+<h4>Учесть</h4><p>Hooks и MCP-серверы работают вне sandbox. Последний барьер — CI: hook после нескольких неудач отпускает агента.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Anthropic (Lydia Hallie) · 16 декабря 2026 · Руководство поставщика<br><i lang="en">Rethinking Claude Code best practices</i></div><h4>Описание целиком</h4><p>Сессии агента идут часами и параллельно, и человек уже не успевает направлять и подтверждать каждый шаг. Руководство раскладывает контроль по слоям: что оставить модели, что проверит harness, что запретит окружение. Самая полезная деталь: Stop hook с кодом 1 не помешает агенту закончить с упавшими тестами, нужен код 2.</p><dl><dt>Что показали</dt><dd>CLAUDE.md предлагают сократить до того, чего не видно из кода. Правила deny сравнивают только текст команды: Bash(git checkout -- *) не помешает git checkout . — такую команду оценит уже классификатор режима auto. Не видят они и того, что делает запущенный код, например зависимость внутри npm test; её доступ к файлам и сети ограничивает sandbox. Проверку готовности выносят в один scripts/check.sh: его запускает Stop hook, тот же файл запускает CI, а CODEOWNERS вместе с правилами ветки защищает тесты и сам скрипт. Ошибки в PR ищет отдельный агент с чистым контекстом, а исправляет их агент, который ведёт этот PR.</dd><dt>Основание</dt><dd>Практика команды и её августовское исследование: 1053 тестировщикам подменили один запрос подтверждения на явно опасную команду. Заметили около 14%, режим auto заблокировал 89% тех же команд.</dd><dt>Ограничение</dt><dd>Поставщик описывает свой продукт; данных «до и после» для всей схемы нет. Команды в исследовании подложили нарочно, доля ложных блокировок не названа. Sandbox авторы не считают границей безопасности, MCP-серверы и hooks работают вне его. Примеры рассчитаны на npm и GitHub, часть функций в бете.</dd><dt>Для моей работы</dt><dd>Для Go-репозитория схема ложится просто: go test, go vet и линтер в check.sh, он же в Stop hook и в CI. Окончательным барьером остаётся CI, потому что hook в варианте авторов после нескольких неудачных попыток отпускает агента.</dd><dt>Следующий шаг</dt><dd>Завести scripts/check.sh и обёртку для Stop hook, которая превращает любую его ошибку в код 2. Нарочно сломать тест и убедиться, что агент продолжил работу; готовый hook с check.sh из статьи срабатывает только в облачной сессии, для локальной проверки условие на CLAUDE_CODE_REMOTE нужно убрать. Затем внести скрипт и тесты в CODEOWNERS и включить в правилах ветки обязательное ревью владельцев.</dd></dl></details>
+<div class="links"><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener">claude.dev ↗</a></div></div></details></article>
+<article class="digest-row" id="card-22" data-card-id="hamel-benchmarks" data-section="s-guides"><details class="digest-item"><summary>
+<img class="thumb" src="assets/deepswe-verifier.png" alt="" loading="lazy">
+<div class="kind">Разбор с методикой · hamel.dev (Hamel Husain)</div><h3>Hamel Husain прочитал записи запусков пяти бенчмарков и нашёл в них ошибки</h3><p class="row-sub">В задаче DeepSWE на Go агент прошёл все 52 скрытых теста новой функции и получил 0. Проверка заменила его файл <code>diff_test.go</code>, и остальные тесты перестали компилироваться.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Модель выбирают по публичному баллу и не знают, что он измеряет.</p>
+<figure><div class="shot" data-full="assets/deepswe-verifier.png" data-href="https://hamel.dev/blog/posts/benchmarks/" data-cap="Просмотрщик задачи DeepSWE: проверка заменяет diff_test.go скрытым файлом, но оставляет два других тестовых файла агента. Они вызывают функции из заменённого файла, поэтому пакет не компилируется. Источник" data-w="3660" data-h="1680"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/deepswe-verifier.png" alt="Просмотрщик задачи DeepSWE: проверка заменяет diff_test.go скрытым файлом, но оставляет два других тестовых файла агента. Они вызывают функции из заменённого файла, поэтому пакет не компилируется." decoding="async" width="3660" height="1680"></button></div><figcaption>Просмотрщик задачи DeepSWE: проверка заменяет diff_test.go скрытым файлом, но оставляет два других тестовых файла агента. Они вызывают функции из заменённого файла, поэтому пакет не компилируется. <a href="https://hamel.dev/blog/posts/benchmarks/">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Откройте десять проваленных запусков своего eval.</li><li>Для каждого запишите, кто ошибся: агент, проверка или условие.</li><li>Проверьте, что скрытые тесты не затирают файлы агента.</li></ol></div>
+<h4>Учесть</h4><p>Примеры выбраны авторами. Влияние ошибок на общие рейтинги не показано.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">hamel.dev (Hamel Husain) · 17 декабря 2026 · Разбор с методикой<br><i lang="en">Lies, damned lies, and AI benchmarks</i></div><h4>Описание целиком</h4><p>Модель выбирают по публичному баллу, не проверяя, что он измеряет. Авторы сделали простые просмотрщики trace для пяти бенчмарков и читали запуски. В Go-задаче DeepSWE агент прошёл все 52 скрытых теста новой функции и получил 0: проверка заменила его файл diff_test.go, и остальные тесты перестали компилироваться.</p><dl><dt>Что показали</dt><dd>Другие находки того же рода. В OSWorld агент нашёл на GitHub файл задания, скачал по ссылке из него эталонную таблицу и списал ответ. В задаче DS1000Retrieval из RTEB у 1856 документов из 1998 есть точная копия, засчитанная другому запросу; после объединения копий Qwen3-Embedding-8B поднялась с 0,678 до 0,855. Что читать в первую очередь: провалы, если решено больше 75%, задачи с большим разбросом, выбросы по числу ходов и задержке, таймауты.</dd><dt>Основание</dt><dd>Публичные trace DeepSWE, OSWorld, NVIDIA Open-SWE-Traces и GDPx; для RTEB авторы сами прогнали Qwen3-Embedding-8B на открытых данных. Данные и скрипты пересчёта RTEB выложены.</dd><dt>Ограничение</dt><dd>Примеры выбраны авторами, доля испорченных задач не посчитана, влияние этих ошибок на общие рейтинги не показано. Ответов от создателей бенчмарков в тексте нет. Пересчёт RTEB сделан для одной модели и одной задачи.</dd><dt>Для моей работы</dt><dd>Те же ошибки могут быть и в своих eval: скрытые тесты конфликтуют с тестами агента, проверка требует слово, которого нет в задании, эталон лежит в доступном репозитории.</dd><dt>Следующий шаг</dt><dd>Открыть десять проваленных запусков своего eval и для каждого записать, кто ошибся: агент, проверка или условие. Проверить, что тесты агента и скрытые тесты не пересекаются по именам файлов и не зависят от общих вспомогательных функций.</dd></dl></details>
+<div class="links"><a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener">hamel.dev ↗</a><a href="https://github.com/ai-evals-course/evals-skills" target="_blank" rel="noopener">Skills для eval ↗</a><a href="https://news.ycombinator.com/item?id=50948647" target="_blank" rel="noopener">Обсуждение на HN ↗</a></div></div></details></article>
+<article class="digest-row" id="card-23" data-card-id="vercel-webmcp" data-section="s-guides"><details class="digest-item"><summary>
+<img class="thumb" src="assets/webmcp-checkout.png" alt="" loading="lazy">
+<div class="kind">Руководство поставщика · Vercel (Andrew Qu, James Clements)</div><h3>WebMCP: сайт отдаёт браузерному агенту функции вместо кнопок</h3><p class="row-sub">Vercel разобрала черновик API: страница регистрирует функции с описанием, и агент вызывает их в сессии пользователя. В тесте Shopify оформление заказа сократилось с 27,4 до 10,3 секунды и стало на 58% дешевле.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Агент смотрит на скриншот или DOM и угадывает, куда нажать.</p>
+<figure><div class="shot" data-full="assets/webmcp-checkout.png" data-href="https://vercel.com/blog/making-the-web-agent-native-with-webmcp" data-cap="Секунды на попытку в тесте оформления заказа Shopify: автоматизация браузера и WebMCP. Завершено 56 попыток из 60 и 60 из 60; этого мало, чтобы уверенно судить о разнице в надёжности (наш вывод). Источник" data-w="1931" data-h="1632"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/webmcp-checkout.png" alt="Секунды на попытку в тесте оформления заказа Shopify: автоматизация браузера и WebMCP. Завершено 56 попыток из 60 и 60 из 60; этого мало, чтобы уверенно судить о разнице в надёжности (наш вывод)." decoding="async" width="1931" height="1632"></button></div><figcaption>Секунды на попытку в тесте оформления заказа Shopify: автоматизация браузера и WebMCP. Завершено 56 попыток из 60 и 60 из 60; этого мало, чтобы уверенно судить о разнице в надёжности (наш вывод). <a href="https://vercel.com/blog/making-the-web-agent-native-with-webmcp">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Включите в Chrome <code>chrome://flags/#enable-webmcp-testing</code>.</li><li>Зарегистрируйте один инструмент только для чтения.</li><li>Проверьте, что endpoint отказывает без сессии.</li></ol></div>
+<h4>Учесть</h4><p>Ранний черновик, WebKit против. Список инструментов не защищает endpoint, авторизация нужна на каждом запросе.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Vercel (Andrew Qu, James Clements) · 15 декабря 2026 · Руководство поставщика<br><i lang="en">Making the web agent-native with WebMCP</i></div><h4>Описание целиком</h4><p>Браузерный агент смотрит на скриншот или DOM и угадывает, куда нажать. Предлагаемый API WebMCP позволяет странице зарегистрировать функции с описанием и схемой, и агент вызывает их в сессии пользователя. В тесте оформления заказа Shopify попытка сократилась с 27,4 до 10,3 секунды и стала на 58% дешевле.</p><dl><dt>Что показали</dt><dd>Функцию регистрируют через document.modelContext.registerTool() или атрибутами формы. Для backend интереснее экспериментальный мост в mcp-handler 2.2.0: выбранные инструменты существующего MCP-сервера публикуются на странице, а вызовы идут на /api/mcp с cookie той же сессии. Список разрешённых инструментов не защищает endpoint: вызвать его напрямую может кто угодно, поэтому авторизация нужна на каждом запросе. Открытая страница после такого вызова сама не обновится.</dd><dt>Основание</dt><dd>Обзор спецификации и документации Chrome. Замер провела Shopify, Vercel его цитирует.</dd><dt>Ограничение</dt><dd>Модель, агент и набор задач Vercel не называет. Это ранний черновик, а не стандарт: пробный доступ есть в Chrome и Edge, WebKit против, Mozilla нейтральна. Имена методов уже менялись. Примеры только на JS, TypeScript и HTML, без открытой страницы инструменты не работают.</dd><dt>Для моей работы</dt><dd>Если MCP-сервер уже работает на mcp-handler (TypeScript), мост выглядит дешёвым способом проверить идею на чтении; для сервера на Go готового моста в статье нет. Для задач без браузера сами авторы советуют обычный MCP-сервер.</dd><dt>Следующий шаг</dt><dd>Включить в своём Chrome флаг chrome://flags/#enable-webmcp-testing и зарегистрировать один инструмент только для чтения. Проверить, что endpoint отказывает без сессии и отклоняет некорректные аргументы.</dd></dl></details>
+<div class="links"><a href="https://vercel.com/blog/making-the-web-agent-native-with-webmcp" target="_blank" rel="noopener">Vercel ↗</a><a href="https://github.com/webmachinelearning/webmcp" target="_blank" rel="noopener">Спецификация ↗</a><a href="https://developer.chrome.com/docs/ai/webmcp/secure-tools" target="_blank" rel="noopener">Безопасность инструментов ↗</a></div></div></details></article>
+<article class="digest-row" id="card-24" data-card-id="github-copilot-evals" data-section="s-guides"><details class="digest-item"><summary>
+
+<div class="kind">Руководство поставщика · GitHub</div><h3>GitHub показал, как писать skill для Copilot по результатам eval</h3><p class="row-sub">Руководство начинает с пустого skill, где есть только имя и описание. Прогон показывает, что Copilot умеет сам, и дальше инструкцию дописывают по провалам. Замеров пользы в руководстве нет.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Автор skill не знает, выдержит ли он другой ввод или другую модель.</p>
+
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Оставьте от своего skill имя и описание, прогоните на трёх реальных вводах.</li><li>Уберите инструкции, без которых модель справилась.</li><li>Добавьте запрос, на котором skill загружаться не должен.</li></ol></div>
+<h4>Учесть</h4><p>Три ввода и три повтора ловят очевидную поломку, но не оценивают надёжность.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">GitHub · 16 декабря 2026 · Руководство поставщика<br><i lang="en">How to use evals to make GitHub Copilot more effective</i></div><h4>Описание целиком</h4><p>Skill автоматизирует повторяющуюся задачу, но автор не знает, выдержит ли он другой ввод или другую модель. GitHub предлагает начать с пустого skill, где есть только имя и описание, и прогнать по нему eval. Так видно, что Copilot умеет сам и в чём ему нужна помощь skill.</p><dl><dt>Что показали</dt><dd>Критерии берут из двух-трёх настоящих примеров, причём один должен быть тем, где результат пришлось исправлять. Дальше skill пишут по провалам: каждый раз решают, ошибся skill или сама проверка, и меняют одну вещь за прогон. После успеха смотрят, не ослабил ли агент проверки и не переписал ли в skill детали тестов, и запускают ещё три раза. Имя skill в тестовый запрос не пишут, а его загрузку проверяют отдельно.</dd><dt>Основание</dt><dd>Пошаговое руководство к GitHub Copilot Evals на учебном примере: заметки встречи превращаются в список дел.</dd><dt>Ограничение</dt><dd>Измерений нет: пользу порядка авторы не доказывают. Формат файла eval в статье не показан, за ним нужно идти в документацию. Два-три ввода и три повтора — проверка на очевидную поломку, а не оценка надёжности. Прогоны расходуют кредиты Copilot.</dd><dt>Для моей работы</dt><dd>Порядок не привязан к Copilot и годится для skills в Claude Code или Codex. Самая ценная часть — прогон с пустым skill: он отсекает инструкции, которые модели не нужны.</dd><dt>Следующий шаг</dt><dd>Взять один свой skill, временно оставить от него имя и описание и прогнать на трёх реальных вводах. Убрать из полного текста инструкции, без которых модель справилась в нескольких прогонах, повторить eval и добавить запрос, на котором skill загружаться не должен.</dd></dl></details>
+<div class="links"><a href="https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/" target="_blank" rel="noopener">GitHub Blog ↗</a><a href="https://github.com/github/evals-action#quick-start" target="_blank" rel="noopener">Evals Action ↗</a></div></div></details></article>
+</section>
+<section class="wrap topic" id="s-tools"><div class="shead"><span class="num">3</span><h2>Инструменты и важные изменения</h2></div>
+<article class="digest-row" id="card-25" data-card-id="cloudflare-oidc-workers" data-section="s-tools"><details class="digest-item"><summary>
+<img class="thumb" src="assets/oidc-binding.png" alt="" loading="lazy">
+<div class="kind">Открытая бета, пост поставщика · Cloudflare (André Cruz, Brendan Irvine-Broque)</div><h3>Cloudflare: доступ Workers к AWS и LLM API без токенов в коде</h3><p class="row-sub">Новый binding <code>federated_credentials</code> отдаёт коду только <code>fetch()</code>, а токены добавляет за пределами Worker. В памяти приложения их нет, поэтому через логи они не утекут. Функция в открытой бете.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Короткоживущие токены всё равно лежат в памяти приложения, откуда их можно украсть.</p>
+<figure><div class="shot" data-full="assets/oidc-binding.png" data-href="https://blog.cloudflare.com/oidc-workers-bindings/" data-cap="Путь запроса через federated_credentials. Worker вызывает binding, а JWT и временный доступ в его память не попадают: отдельный компонент Cloudflare сам подписывает JWT, обменивает его на временный доступ и добавляет этот доступ к запросу. Обратно приходит ответ API. Источник" data-w="1999" data-h="974"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/oidc-binding.png" alt="Путь запроса через federated_credentials. Worker вызывает binding, а JWT и временный доступ в его память не попадают: отдельный компонент Cloudflare сам подписывает JWT, обменивает его на временный доступ и добавляет этот доступ к запросу. Обратно приходит ответ API." decoding="async" width="1999" height="974"></button></div><figcaption>Путь запроса через federated_credentials. Worker вызывает binding, а JWT и временный доступ в его память не попадают: отдельный компонент Cloudflare сам подписывает JWT, обменивает его на временный доступ и добавляет этот доступ к запросу. Обратно приходит ответ API. <a href="https://blog.cloudflare.com/oidc-workers-bindings/">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Сверьте свой прокси для агентов: проверка хоста, удаление чужой авторизации, запрет редиректов.</li><li>Проверьте редирект на чужой хост: токен туда уйти не должен.</li><li>Разделите доступ production и preview.</li></ol></div>
+<h4>Учесть</h4><p>Работает только в Cloudflare Workers. Заражённый код всё ещё может вызвать <code>fetch()</code> в пределах роли.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Cloudflare (André Cruz, Brendan Irvine-Broque) · 16 декабря 2026 · Открытая бета, пост поставщика<br><i lang="en">You can&#x27;t leak an OIDC token your Worker never sees: OIDC bindings for Workers</i></div><h4>Описание целиком</h4><p>OIDC заменяет вечные ключи короткоживущими, но в памяти приложения всё равно лежат два секрета: подписанный JWT и выданный по нему доступ. Их можно украсть через логи, заражённый пакет или prompt injection. Новый binding federated_credentials отдаёт коду только fetch(), а токены добавляет уже за пределами Worker.</p><dl><dt>Что показали</dt><dd>Перед подписью runtime проверяет адрес: HTTPS, без нестандартного порта, хост из списка провайдера. Если в кеше нет свежего доступа, он подписывает JWT на пять минут и обменивает его. Затем вырезает переданные вызывающим заголовки авторизации и запрещает автоматические редиректы. Поддержаны AWS, Google Cloud, Anthropic и OpenAI. Второй binding, oidc_tokens, выдаёт сам JWT; его советуют держать в отдельном Worker-шлюзе. У preview-версий другой sub, поэтому точное условие в IAM их не пропустит.</dd><dt>Основание</dt><dd>Описание архитектуры от авторов функции и документация. Бенчмарка и внешнего аудита нет.</dd><dt>Ограничение</dt><dd>Работает только в Cloudflare Workers, цена и лимиты в посте не названы. Скрытый токен не мешает злоупотреблению: заражённый код по-прежнему может вызвать fetch() в пределах роли (наш вывод), так что узкие права остаются обязательными.</dd><dt>Для моей работы</dt><dd>Вне Cloudflare это готовый список требований к egress-прокси для агентов: проверить хост до подписи, удалить чужую авторизацию, не следовать редиректам, разделить production и preview.</dd><dt>Следующий шаг</dt><dd>Сверить свой прокси для sandbox агентов с этими пунктами. Начать с редиректа на чужой хост: прокси не должен отправить туда заголовок с токеном.</dd></dl></details>
+<div class="links"><a href="https://blog.cloudflare.com/oidc-workers-bindings/" target="_blank" rel="noopener">Блог Cloudflare ↗</a><a href="https://developers.cloudflare.com/workers/configuration/federated-credentials/" target="_blank" rel="noopener">Документация ↗</a></div></div></details></article>
+<article class="digest-row" id="card-26" data-card-id="langchain-raven-evaluating" data-section="s-tools"><details class="digest-item"><summary>
+<img class="thumb" src="assets/raven-pareto.png" alt="" loading="lazy">
+<div class="kind">Анонс модели, замер поставщика · LangChain</div><h3>raven-1 от LangChain: модель для оценки записей работы агента</h3><p class="row-sub">Принимает весь trace и вопросы вроде «застрял ли агент в цикле», возвращает ответы с фрагментами. На внутреннем бенчмарке набрала 77,3 при расчётной цене $1,14 за тысячу trace.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Trace занимает сотни тысяч токенов, поэтому LLM-судью запускают на малой выборке.</p>
+<figure><div class="shot" data-full="assets/raven-pareto.png" data-href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" data-cap="Балл на внутреннем бенчмарке LangChain и цена тысячи trace, шкала цены логарифмическая. raven-1 слева, Claude Opus 5.5 справа вверху; несколько decision models близки по баллу, но дороже. Источник" data-w="3200" data-h="1800"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/raven-pareto.png" alt="Балл на внутреннем бенчмарке LangChain и цена тысячи trace, шкала цены логарифмическая. raven-1 слева, Claude Opus 5.5 справа вверху; несколько decision models близки по баллу, но дороже." decoding="async" width="3200" height="1800"></button></div><figcaption>Балл на внутреннем бенчмарке LangChain и цена тысячи trace, шкала цены логарифмическая. raven-1 слева, Claude Opus 5.5 справа вверху; несколько decision models близки по баллу, но дороже. <a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Задайте два вопроса «да или нет» по 100 размеченным trace.</li><li>Посчитайте пропуски и ложные срабатывания рядом с текущим судьёй.</li><li>До выгрузки проверьте, есть ли в trace данные клиентов.</li></ol></div>
+<h4>Учесть</h4><p>Замер поставщика, данные закрыты. У Opus 5.5 балл выше: 85,3. Нужный фрагмент модель может пропустить.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">LangChain · 16 декабря 2026 · Анонс модели, замер поставщика<br><i lang="en">raven-1: a model for evaluating agent trajectories</i></div><h4>Описание целиком</h4><p>Trace агента часто занимает сотни тысяч токенов, поэтому LLM-судью запускают на малой выборке. raven-1 принимает весь trace и несколько вопросов вроде «застрял ли агент в цикле» и возвращает ответы с указанием фрагментов, на которых они основаны. На внутреннем бенчмарке модель набрала 77,3 при расчётной цене $1,14 за тысячу trace.</p><dl><dt>Что показали</dt><dd>Для сравнения, Opus 5.5 набрал 85,3 за $497. Запрос стоит $0,00075 плюс $0,0025 за миллион входных токенов, после 200 тысяч действует скидка. Второй пост раскрывает устройство: малая модель сначала выбирает фрагменты, поэтому нужное место она может пропустить. С эталоном совпало 74,8% указанных фрагментов. Среди 700 тредов семи внутренних агентов LangChain 22 оказались длиннее миллиона токенов.</dd><dt>Основание</dt><dd>23 767 пар «вопрос — ответ» по 27 вопросам, агенты самой LangChain. Другим моделям длинные trace сокращали эвристикой.</dd><dt>Ограничение</dt><dd>Данные не опубликованы, независимой проверки нет. Балл усреднён по вопросам и не показывает ложных срабатываний, важных для редких сбоев. Анонс говорит, что raven-1 точнее новейших decision models при примерно равной цене. По второму посту две из них набрали больше, но стоят дороже: Liquid d1.3-ultra (на 1,0 пункта) и Jev 1.14 с длинным контекстом. Модель доступна только как сервис.</dd><dt>Для моей работы</dt><dd>Дешёвый оценщик полезен как фильтр: он просматривает весь поток и отбирает подозрительные trace для человека или сильной модели. Решения о качестве по нему одному принимать рано.</dd><dt>Следующий шаг</dt><dd>Задать два вопроса с ответом «да или нет» по 100 уже размеченным trace и посчитать пропуски и ложные срабатывания рядом с текущим судьёй. До выгрузки проверить, есть ли в trace данные клиентов.</dd></dl></details>
+<div class="links"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">Анонс ↗</a><a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener">Как сделана модель ↗</a><a href="https://docs.langchain.com/langsmith/trajectory-model-openrouter" target="_blank" rel="noopener">Доступ через OpenRouter ↗</a></div></div></details></article>
+<article class="digest-row" id="card-27" data-card-id="hf-tokenizers-v1" data-section="s-tools"><details class="digest-item"><summary>
+<img class="thumb" src="assets/tokenizers-speedup.webp" alt="" loading="lazy">
+<div class="kind">Релиз открытой библиотеки · Hugging Face</div><h3>Hugging Face выпустила tokenizers 1.0</h3><p class="row-sub">Кодировщик Rust-библиотеки переписан: на одном потоке он быстрее версии 0.23 в 4–51 раз, смотря по языку и токенизатору. Загруженный токенизатор Llama 3 занимает 9,8 МиБ вместо 27,1.</p></summary>
+<div class="digest-body"><h4>Проблема</h4><p>Подсчёт токенов и нарезка текста для RAG упираются в скорость токенизации.</p>
+<figure><div class="shot" data-full="assets/tokenizers-speedup.webp" data-href="https://huggingface.co/blog/tokenizers-v1-release" data-cap="Во сколько раз tokenizers 1.0 быстрее 0.23 на одном потоке: 14 языков, 5 токенизаторов. Для русского ускорение от 8 до 10 раз, для английского от 26 до 44. Источник" data-w="2400" data-h="1350"><button class="zoom" type="button" aria-label="Увеличить изображение"><img src="assets/tokenizers-speedup.webp" alt="Во сколько раз tokenizers 1.0 быстрее 0.23 на одном потоке: 14 языков, 5 токенизаторов. Для русского ускорение от 8 до 10 раз, для английского от 26 до 44." decoding="async" width="2400" height="1350"></button></div><figcaption>Во сколько раз tokenizers 1.0 быстрее 0.23 на одном потоке: 14 языков, 5 токенизаторов. Для русского ускорение от 8 до 10 раз, для английского от 26 до 44. <a href="https://huggingface.co/blog/tokenizers-v1-release">Источник</a></figcaption></figure>
+<div class="apply-panel"><h4>Как применить</h4><ol class="action-steps"><li>Прогоните свой корпус через 0.23 и 1.0, сравните идентификаторы и скорость.</li><li>Передавайте документы пакетом.</li><li>Ограничьте потоки через <code>set_max_threads</code>: по умолчанию берутся все ядра.</li></ol></div>
+<h4>Учесть</h4><p>Нет обучения токенизаторов и смещений в байтах. transformers пока остаётся на 0.23.</p>
+<details class="more"><summary>Подробнее: цифры и полный разбор</summary><div class="byline">Hugging Face · 16 декабря 2026 · Релиз открытой библиотеки<br><i lang="en">tokenizers v1.0.0: Faster. Correct. Everywhere.</i></div><h4>Описание целиком</h4><p>Сервису, который считает токены или режет текст для RAG, важна скорость токенизации. Hugging Face переработала кодировщик своей Rust-библиотеки. На одном потоке он быстрее версии 0.23 в 4–51 раз, смотря по языку и токенизатору; загруженный токенизатор Llama 3 занимает 9,8 МиБ вместо 27,1.</p><dl><dt>Что показали</dt><dd>Регулярные выражения для основных шаблонов заменены SIMD-разбором по 64 байта, словарь лежит в таблицах с идеальным хешем, у каждого потока свой кеш. В английском до медленного слияния BPE доходит только 3% фрагментов, в китайском и русском 16–54%; это может объяснять часть разницы между языками (наш вывод). Идентификаторы совпали с 0.23 в 99,99% случаев. На 32 потоках пакет документов обработан в 11 раз быстрее, чем на одном; длинная строка со специальными токенами в 7 раз, без них ускорения нет.</dd><dt>Основание</dt><dd>Бенчмарк авторов: 14 языков, 5 токенизаторов, медиана семи запусков. Совпадение проверяли на 4 047 185 документах FineWeb и 143 токенизаторах. Код бенчмарка открыт.</dd><dt>Ограничение</dt><dd>Мерили release candidate, а не финальную 1.0.0. В новой версии нет обучения токенизаторов, окон и смещений токенов в байтах. transformers пока остаётся на 0.23. На части бенчмарков другие библиотеки быстрее. Расхождения сосредоточены в редких письменностях у токенизаторов типа BERT.</dd><dt>Для моей работы</dt><dd>Обновление полезно там, где токенизация видна в профиле. Если идентификаторы хранятся в кеше или индексе, старые и новые нельзя смешивать без проверки (наш вывод).</dd><dt>Следующий шаг</dt><dd>Прогнать свой корпус через 0.23 и 1.0, сравнить идентификаторы и пропускную способность. Передавать документы пакетом и ограничить число потоков через set_max_threads: по умолчанию берутся все ядра.</dd></dl></details>
+<div class="links"><a href="https://huggingface.co/blog/tokenizers-v1-release" target="_blank" rel="noopener">Hugging Face ↗</a><a href="https://github.com/huggingface/tokenizers" target="_blank" rel="noopener">Код ↗</a><a href="https://huggingface.co/docs/tokenizers/main/en/migration" target="_blank" rel="noopener">Миграция ↗</a></div></div></details></article>
+</section>
+</main><footer>AI Engineering Digest, выпуск за 14–20 декабря 2026 (Europe/Moscow). Ссылки ведут на первоисточники; цифры в карточках взяты из них, а предложения в блоках «Для моей работы» и «Следующий шаг» — редакционные.</footer>
+<div id="lb" role="dialog" aria-label="Увеличенное изображение" aria-modal="true" aria-hidden="true"><button class="close" aria-label="Закрыть изображение">×</button><img id="lbimg" alt="Увеличенное изображение источника"><div class="lbcap" id="lbcap"></div><a class="lbbtn" id="lbbtn" target="_blank" rel="noopener">Открыть первоисточник ↗</a></div>
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  // lightbox: data-full = картинка, data-href = твит
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.src='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+<script>
+(()=>{
+const search=document.querySelector('#search'),only=document.querySelector('#only-new'),cards=[...document.querySelectorAll('[data-card-id]')];
+function filter(){const q=search.value.toLocaleLowerCase('ru').trim();let shown=0;cards.forEach(c=>{c.hidden=(only?.checked&&c.dataset.new!=='true')||(q&&!c.textContent.replaceAll('\u00a0',' ').toLocaleLowerCase('ru').includes(q));if(!c.hidden){shown++;c.classList.add('in')}});document.querySelectorAll('.topic').forEach(s=>s.hidden=![...s.querySelectorAll('[data-card-id]')].some(c=>!c.hidden));document.querySelector('#result').textContent=`Показано ${shown} из ${cards.length}`;document.querySelector('#empty').hidden=shown!==0;window.dispatchEvent(new Event('scroll'));}
+search.addEventListener('input',filter);only?.addEventListener('change',filter);
+const lb=document.querySelector('#lb');let previous;
+new MutationObserver(()=>{const open=lb.classList.contains('on');lb.setAttribute('aria-hidden',String(!open));if(open){previous=document.activeElement;document.body.style.overflow='hidden';lb.querySelector('.close').focus()}else{document.body.style.overflow='';if(previous)previous.focus()}}).observe(lb,{attributes:true,attributeFilter:['class']});
+lb.addEventListener('keydown',e=>{if(e.key==='Tab'){const focusable=[lb.querySelector('.close'),lb.querySelector('#lbbtn')];if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable[1].focus()}else if(!e.shiftKey&&document.activeElement===focusable[1]){e.preventDefault();focusable[0].focus()}}});
+const openRow=()=>{const row=/^#card-/.test(location.hash)&&document.querySelector(location.hash),item=row&&row.querySelector('.digest-item');if(item){item.open=true;row.scrollIntoView()}};
+window.addEventListener('hashchange',openRow);document.querySelectorAll('.top-links a').forEach(a=>a.addEventListener('click',()=>setTimeout(openRow)));openRow();
+})();
+</script>
+</body></html>
